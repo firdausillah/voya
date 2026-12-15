@@ -22,7 +22,9 @@ export const DEFAULT_GROQ_MODEL = 'openai/gpt-oss-120b'
 /** Model default lama yang ternyata sering sibuk; otomatis diganti ke default baru. */
 const OLD_DEFAULT_MODELS = ['gemini-flash-latest']
 
-const STORAGE_KEY = 'speaking-class:settings'
+const STORAGE_KEY = 'voya:settings'
+/** Kunci lama dari masa "speaking-class"; dibaca sekali supaya API key yang sudah diisi tidak hilang. */
+const OLD_STORAGE_KEY = 'speaking-class:settings'
 
 const DEFAULTS: Settings = {
   geminiKey: '',
@@ -38,7 +40,7 @@ const listeners = new Set<() => void>()
 
 function load(): Settings {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY)
+    const raw = localStorage.getItem(STORAGE_KEY) ?? localStorage.getItem(OLD_STORAGE_KEY)
     const stored: Settings = { ...DEFAULTS, ...(raw ? JSON.parse(raw) : {}) }
     if (OLD_DEFAULT_MODELS.includes(stored.geminiModel)) stored.geminiModel = DEFAULT_GEMINI_MODEL
     return stored
@@ -62,11 +64,13 @@ export function saveSettings(next: Settings) {
     pexelsKey: next.pexelsKey.trim(),
   }
   localStorage.setItem(STORAGE_KEY, JSON.stringify(cache))
+  localStorage.removeItem(OLD_STORAGE_KEY)
   listeners.forEach((l) => l())
 }
 
 export function clearSettings() {
   localStorage.removeItem(STORAGE_KEY)
+  localStorage.removeItem(OLD_STORAGE_KEY)
   cache = { ...DEFAULTS }
   listeners.forEach((l) => l())
 }

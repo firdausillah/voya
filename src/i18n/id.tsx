@@ -360,7 +360,7 @@ const id = {
               Buka <Ext href="https://www.pexels.com/api/">Pexels API</Ext>, klik <strong>Get Started</strong> /{' '}
               <strong>Your API Key</strong>.
             </li>
-            <li>Isi formulir singkat (nama aplikasi & tujuan, misalnya "Speaking class game"), lalu kirim.</li>
+            <li>Isi formulir singkat (nama aplikasi & tujuan, misalnya "VOYA speaking game"), lalu kirim.</li>
             <li>Salin API key yang muncul dan tempel di kolom Pexels pada Pengaturan.</li>
           </ol>
         </section>

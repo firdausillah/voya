@@ -356,7 +356,7 @@ const en: Dict = {
               Open <Ext href="https://www.pexels.com/api/">Pexels API</Ext> and click <strong>Get Started</strong> /{' '}
               <strong>Your API Key</strong>.
             </li>
-            <li>Fill in the short form (app name & purpose, e.g. "Speaking class game"), then submit.</li>
+            <li>Fill in the short form (app name & purpose, e.g. "VOYA speaking game"), then submit.</li>
             <li>Copy the API key and paste it into the Pexels field in Settings.</li>
           </ol>
         </section>

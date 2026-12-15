@@ -1,4 +1,4 @@
-# Speaking Class Games
+# VOYA
 
 VOYA: web app berisi permainan untuk kelas speaking. Tampilan tersedia dalam Bahasa Indonesia dan English, dan setiap game bisa melatih bahasa Inggris (untuk penutur Indonesia) atau bahasa Indonesia (BIPA, untuk penutur Inggris). Game pertama: **Island Hopping**.
 
@@ -16,7 +16,7 @@ Buka http://localhost:5173, lalu isi API key di halaman **Pengaturan**. Cara mem
 Aplikasi ini 100% statis (tanpa server), jadi tidak perlu environment variable.
 
 1. Push folder ini ke GitHub.
-2. Di Vercel: **Add New → Project**, pilih repo-nya. Kalau folder ini bukan root repo, isi **Root Directory** dengan `speaking-class`.
+2. Di Vercel: **Add New → Project**, pilih repo-nya. Kalau folder ini bukan root repo, isi **Root Directory** dengan nama folder proyek ini.
 3. Framework terdeteksi otomatis sebagai **Vite** (sudah diatur juga di `vercel.json`). Klik **Deploy**.
 
 Atau lewat CLI: `npx vercel` dari folder ini.
