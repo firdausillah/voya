@@ -38,12 +38,7 @@ export default function Home() {
         </div>
         <div className="hero-art-slot">
           <svg className="hero-blob" viewBox="0 0 400 420" aria-hidden="true">
-            <defs>
-              <filter id="hero-soft" x="-10%" y="-10%" width="120%" height="120%">
-                <feGaussianBlur stdDeviation="3" />
-              </filter>
-            </defs>
-            <g filter="url(#hero-soft)">
+            <g>
               <g fill="#d2eaf8">
                 <circle cx="200" cy="225" r="165" />
                 <circle cx="95" cy="160" r="92" />
