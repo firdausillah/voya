@@ -1702,18 +1702,38 @@ h2 .icon {
   gap: 2rem;
 }
 
+/* Penyu di atas gumpalan biru lembut (SVG), tanpa kartu. */
 .hero-art-slot {
+  position: relative;
   min-height: 260px;
-  border-radius: 34px;
-  background: rgba(255, 255, 255, 0.72);
-  border: 1px solid #fff;
-  box-shadow: var(--shadow);
   display: grid;
   place-items: center;
-  overflow: hidden;
+}
+
+.hero-blob {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.hero-sparks {
+  transform-origin: 50px 100px;
+  animation: hero-sparkle 2.4s ease-in-out infinite;
+}
+
+@keyframes hero-sparkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(0.9); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-sparks { animation: none; }
 }
 
 .hero-art-slot img {
+  position: relative;
   width: 100%;
   height: auto;
   display: block;
@@ -1830,12 +1850,12 @@ body.in-game .footer {
 }
 
 .hero-art-slot {
-  padding: 1.2rem;
+  padding: 1.6rem 1.2rem 1.4rem;
 }
 
 .hero-art-slot img {
   width: 100%;
-  max-height: 420px;
+  max-height: 400px;
   object-fit: contain;
 }
 

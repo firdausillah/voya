@@ -37,6 +37,33 @@ export default function Home() {
           <p>{t.home.lead}</p>
         </div>
         <div className="hero-art-slot">
+          <svg className="hero-blob" viewBox="0 0 400 420" aria-hidden="true">
+            <defs>
+              <filter id="hero-soft" x="-10%" y="-10%" width="120%" height="120%">
+                <feGaussianBlur stdDeviation="3" />
+              </filter>
+            </defs>
+            <g filter="url(#hero-soft)">
+              <g fill="#d2eaf8">
+                <circle cx="200" cy="225" r="165" />
+                <circle cx="95" cy="160" r="92" />
+                <circle cx="310" cy="150" r="100" />
+                <circle cx="90" cy="300" r="88" />
+                <circle cx="318" cy="305" r="92" />
+              </g>
+              <g fill="#bcdff3">
+                <circle cx="215" cy="240" r="118" />
+                <circle cx="140" cy="190" r="70" />
+                <circle cx="290" cy="205" r="74" />
+              </g>
+              <ellipse cx="205" cy="398" rx="130" ry="13" fill="#b5d8ec" opacity="0.7" />
+            </g>
+            <g className="hero-sparks" stroke="#fbbf24" strokeWidth="9" strokeLinecap="round">
+              <path d="M48 96 L30 78" />
+              <path d="M72 76 L66 50" />
+              <path d="M40 126 L16 122" />
+            </g>
+          </svg>
           <img src="/brand/mascot-wave.webp" width={896} height={1129} alt={t.home.heroAlt} />
         </div>
       </section>
