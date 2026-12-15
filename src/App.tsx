@@ -1,0 +1,58 @@
+import { Navigate, NavLink, Route, Routes } from 'react-router-dom'
+import Home from './pages/Home'
+import SettingsPage from './pages/SettingsPage'
+import Guide from './pages/Guide'
+import NotFound from './pages/NotFound'
+import IslandHopping from './games/island-hopping/IslandHopping'
+import { hasAiKey, useSettings } from './lib/settings'
+import { useT } from './i18n'
+import Icon from './components/Icon'
+import Logo from './components/Logo'
+import LangToggle from './components/LangToggle'
+
+export default function App() {
+  const settings = useSettings()
+  const t = useT()
+  const keyMissing = !hasAiKey(settings)
+
+  return (
+    <div className="app">
+      <header className="topbar">
+        <NavLink to="/" className="brand" aria-label="VOYA">
+          <Logo />
+        </NavLink>
+        <nav className="nav">
+          <NavLink to="/" end aria-label={t.nav.game}>
+            <Icon name="gamepad" /> <span className="nav-label">{t.nav.game}</span>
+          </NavLink>
+          <NavLink to="/pengaturan" aria-label={t.nav.settings}>
+            <Icon name="settings" /> <span className="nav-label">{t.nav.settings}</span>
+            {keyMissing && <span className="dot" title={t.nav.keyMissing} />}
+          </NavLink>
+          <NavLink to="/panduan" aria-label={t.nav.guide}>
+            <Icon name="book" /> <span className="nav-label">{t.nav.guide}</span>
+          </NavLink>
+          <LangToggle />
+        </nav>
+      </header>
+
+      <main className="main">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/pengaturan" element={<SettingsPage />} />
+          <Route path="/panduan" element={<Guide />} />
+          <Route path="/game/island-hopping" element={<IslandHopping />} />
+          <Route path="/game/chain-story" element={<Navigate to="/game/island-hopping" replace />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </main>
+
+      <footer className="footer">
+        Brewed with <span className="heart">💖</span> by{' '}
+        <a href="https://aruna-project.vercel.app/" target="_blank" rel="noreferrer">
+          aruna-project
+        </a>
+      </footer>
+    </div>
+  )
+}
