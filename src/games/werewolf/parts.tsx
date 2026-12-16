@@ -3,12 +3,10 @@ import { beep } from '../../components/Timer'
 import Icon from '../../components/Icon'
 import { useT } from '../../i18n'
 import { BiText } from '../change-course/SceneView'
-import { ROLE, ROLES } from './roles'
+import { ROLE, ROLES, WINNER_ART, roleArt } from './roles'
 import type { HostPlayer, PublicPlayer, RoleCounts, RoleId, Story, Winner } from './types'
 
 /** Potongan tampilan yang dipakai bersama oleh layar host, pemain, kelas, dan panduan. */
-
-const WINNER_EMOJI: Record<Winner, string> = { village: '🧑‍🌾', wolves: '🐺', jester: '🤡' }
 
 export function RoleName({ id }: { id: RoleId }) {
   const t = useT()
@@ -22,7 +20,7 @@ export function RoleList({ only }: { only?: RoleCounts }) {
     <ul className="role-list">
       {ROLES.filter((r) => !only || only[r.id]).map((r) => (
         <li key={r.id}>
-          <span className="role-emoji" aria-hidden="true">{r.emoji}</span>
+          <img className="role-thumb" src={roleArt(r.id)} alt="" loading="lazy" />
           <div>
             <strong>{tw.roles[r.id].name}</strong> {only && <span className="badge">×{only[r.id]}</span>}{' '}
             <span className={`team team-${r.team}`}>{tw.teams[r.team]}</span>
@@ -86,13 +84,16 @@ export function RoomTimer({ endsAt, clock, sound = false }: { endsAt: number; cl
   )
 }
 
-export function PlayerChips({ players }: { players: PublicPlayer[] }) {
+export function PlayerChips({ players, games = 0 }: { players: PublicPlayer[]; games?: number }) {
+  const tw = useT().werewolf
   return (
     <ul className="player-chips">
       {players.map((p) => (
         <li key={p.name} className={p.alive ? 'in' : 'out'}>
           <span>{p.alive ? '🙂' : '👻'} {p.name}</span>
-          {p.role && <small><RoleName id={p.role} /></small>}
+          {p.role && (
+            <small><img src={roleArt(p.role, p.name, games)} alt="" /> {tw.roles[p.role].name}</small>
+          )}
         </li>
       ))}
     </ul>
@@ -103,7 +104,7 @@ export function WinnerBanner({ winner }: { winner: Winner }) {
   const tw = useT().werewolf
   return (
     <div className="winner-banner">
-      <span className="winner-emoji" aria-hidden="true">{WINNER_EMOJI[winner]}</span>
+      <div className="winner-art">{WINNER_ART[winner].map((src) => <img key={src} src={src} alt="" />)}</div>
       <h1>{tw.wins[winner]}</h1>
     </div>
   )
@@ -121,11 +122,11 @@ export function ErrorNotice({ code }: { code: string }) {
 }
 
 /** Isi kartu rahasia, dipakai di HP pemain dan di layar host untuk pemain tanpa HP. */
-export function RoleCard({ role, mates }: { role: RoleId; mates: string[] }) {
+export function RoleCard({ role, mates, name, games }: { role: RoleId; mates: string[]; name: string; games: number }) {
   const tw = useT().werewolf
   return (
     <>
-      <span className="role-card-emoji" aria-hidden="true">{ROLE[role].emoji}</span>
+      <img className="role-card-art" src={roleArt(role, name, games)} alt="" />
       <h2>{tw.roles[role].name}</h2>
       <p>{tw.roles[role].task}</p>
       <p className="small"><strong>{tw.goals[ROLE[role].team]}</strong></p>

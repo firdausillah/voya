@@ -42,6 +42,7 @@ export interface PublicView {
   phase: 'lobby' | 'play' | 'over'
   time: GameTime
   round: number
+  games: number
   roles: RoleCounts
   timerEndsAt: number
   winner: Winner | null

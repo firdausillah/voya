@@ -24,6 +24,22 @@ export const ROLES: RoleInfo[] = [
 
 export const ROLE = Object.fromEntries(ROLES.map((r) => [r.id, r])) as Record<RoleId, RoleInfo>
 
+/** Villager punya beberapa kostum supaya tidak membosankan. */
+const VILLAGERS = ['farmer', 'noodles', 'fisher', 'student'].map((v) => `/brand/role-villager-${v}.webp`)
+
+/** Kostum Villager tetap sama untuk satu pemain selama satu permainan, lalu berganti di permainan berikutnya. */
+export function roleArt(id: RoleId, name = '', games = 0): string {
+  if (id !== 'villager') return `/brand/role-${id}.webp`
+  const sum = [...name].reduce((n, c) => (n * 31 + (c.codePointAt(0) ?? 0)) % 9973, 0)
+  return VILLAGERS[(sum + games) % VILLAGERS.length]
+}
+
+export const WINNER_ART: Record<Winner, string[]> = {
+  village: [VILLAGERS[0], VILLAGERS[1], VILLAGERS[3]],
+  wolves: [roleArt('werewolf')],
+  jester: [roleArt('jester')],
+}
+
 export const SPECIALS: RoleId[] = ['seer', 'guardian', 'hunter', 'witch', 'jester']
 
 /** Susunan awal: werewolf sekitar seperlima pemain, role khusus satu-satu, sisanya warga. */

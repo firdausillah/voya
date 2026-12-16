@@ -4,6 +4,7 @@ import { useFocusMode } from '../../components/useFocusMode'
 import { useT } from '../../i18n'
 import { useRoom } from './api'
 import { ErrorNotice, PlayerChips, RoleSummary, RoomTimer, StoryText, WinnerBanner } from './parts'
+import { roleArt } from './roles'
 import type { PublicView } from './types'
 
 const TIME_EMOJI = { cards: '🎴', night: '🌙', dawn: '🌅', day: '☀️', dusk: '🌆' }
@@ -29,7 +30,7 @@ export default function Display() {
       <ErrorNotice code={error} />
       {view.phase === 'lobby' && (
         <>
-          <h1>🐺 {tw.name}</h1>
+          <h1 className="wolf-title"><img src={roleArt('werewolf')} alt="" /> {tw.name}</h1>
           <p className="lead">{tw.host.joinAt} <strong>{window.location.host}</strong> → {tw.name}</p>
           <div className="room-code">{view.code}</div>
           <p className="lead">{tw.player.inRoom(view.players.length, view.config.max)}</p>
@@ -50,7 +51,7 @@ export default function Display() {
           {view.ending && <StoryText story={{ items: view.ending }} show />}
         </>
       )}
-      <PlayerChips players={view.players} />
+      <PlayerChips players={view.players} games={view.games} />
     </div>
   )
 }

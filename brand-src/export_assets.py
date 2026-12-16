@@ -9,7 +9,7 @@ for f in sorted(os.listdir(src)):
     name = f[:-4]; im = Image.open(os.path.join(src, f)).convert('RGBA')
     im = im.crop(im.getchannel('A').getbbox())
     shutil.copy(os.path.join(src, f), f'brand-src/master/{f}')
-    maxw = 900 if name.startswith(('mascot', 'game')) else 480
+    maxw = 900 if name.startswith(('mascot', 'game')) else 520 if name.startswith('role') else 480
     if im.width > maxw: im = im.resize((maxw, round(im.height * maxw / im.width)), Image.LANCZOS)
     im.save(f'public/brand/{name}.webp', quality=86, method=6)
     print(name, im.size, os.path.getsize(f'public/brand/{name}.webp'))

@@ -16,7 +16,7 @@ import { randomBytes, randomInt } from 'node:crypto'
  * @typedef {{ rev: number, code: string, hostKey: string,
  *   config: { target: 'en' | 'id', level: string, max: number, reveal: boolean },
  *   content: Content, phase: 'lobby' | 'play' | 'over', time: 'cards' | 'night' | 'dawn' | 'day' | 'dusk',
- *   round: number, players: Player[], roles: Partial<Record<Role, number>>, story: Story | null,
+ *   round: number, games?: number, players: Player[], roles: Partial<Record<Role, number>>, story: Story | null,
  *   used: Record<string, number>, reads: number, timerEndsAt: number, pendingHunter: string | null,
  *   potions: { heal: boolean, poison: boolean }, winner: Winner | null, history: string[] }} Room
  */
@@ -221,6 +221,7 @@ const HOST_ACTIONS = {
       p.role = deck[i]
     })
     Object.assign(room, { roles, phase: 'play', time: 'cards', round: 0, history: [] })
+    room.games = (room.games ?? 0) + 1
     tell(room, 'opening', [take(room, 'opening')])
   },
   night(room) {
@@ -372,6 +373,8 @@ function publicView(room) {
     phase: room.phase,
     time: room.time,
     round: room.round,
+    /** Permainan ke berapa di ruang ini; dipakai untuk mengganti kostum Villager. */
+    games: room.games ?? 0,
     roles: room.roles,
     timerEndsAt: room.timerEndsAt,
     winner: room.winner,

@@ -8,6 +8,7 @@ import { BiText } from '../change-course/SceneView'
 import { callServer, playerSession, useRoom } from './api'
 import type { PlayerSession } from './api'
 import { ErrorNotice, PlayerChips, RoleCard, RoleList, RoleName, RoomTimer, StoryText, WinnerBanner } from './parts'
+import { roleArt } from './roles'
 import type { PlayerView, RoleId } from './types'
 
 const LINES_SHOWN = 3
@@ -56,7 +57,7 @@ function Phone({ session }: { session: PlayerSession }) {
           <h1>{tp.hello(me.name)}</h1>
           <p className="lead">{tp.wait}</p>
           <p className="muted">{tp.inRoom(view.players.length, view.config.max)}</p>
-          <PlayerChips players={view.players} />
+          <PlayerChips players={view.players} games={view.games} />
           <button className="btn btn-ghost btn-sm" onClick={leave}>{tp.leave}</button>
         </section>
       )}
@@ -75,7 +76,7 @@ function Phone({ session }: { session: PlayerSession }) {
           ) : (
             <Ghost view={view} role={me.role} />
           )}
-          <PlayerChips players={view.players} />
+          <PlayerChips players={view.players} games={view.games} />
         </>
       )}
 
@@ -83,7 +84,7 @@ function Phone({ session }: { session: PlayerSession }) {
         <>
           <WinnerBanner winner={view.winner} />
           {view.ending && <section className="card"><StoryText story={{ items: view.ending }} show /></section>}
-          <PlayerChips players={view.players} />
+          <PlayerChips players={view.players} games={view.games} />
           <p className="muted center">{tp.stay}</p>
           <button className="btn btn-ghost btn-sm" onClick={leave}>{tp.leave}</button>
         </>
@@ -118,6 +119,12 @@ function SecretCard({ view, role }: { view: PlayerView; role: RoleId }) {
   }, [open])
 
   const { me } = view
+  const art = roleArt(role, me.name, view.games)
+  // Muat gambarnya lebih dulu supaya langsung tampil saat tombol ditahan.
+  useEffect(() => {
+    new Image().src = art
+  }, [art])
+
   // Contoh kalimat berganti tiap ronde.
   const start = (view.round * LINES_SHOWN) % Math.max(1, me.lines.length)
   const lines = [...me.lines.slice(start), ...me.lines.slice(0, start)].slice(0, LINES_SHOWN)
@@ -141,7 +148,7 @@ function SecretCard({ view, role }: { view: PlayerView; role: RoleId }) {
       {open && (
         <div className="secret-card">
           <div className="role-card">
-            <RoleCard role={role} mates={me.mates} />
+            <RoleCard role={role} mates={me.mates} name={me.name} games={view.games} />
             <div className="say-lines">
               <small>{tp.lines}</small>
               {lines.map((l) => <p key={l.text}><BiText value={l} show /></p>)}

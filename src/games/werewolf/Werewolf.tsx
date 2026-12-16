@@ -27,7 +27,7 @@ export default function Werewolf() {
   return (
     <div className="step">
       <div className="step-head">
-        <h1>🐺 {tw.name}</h1>
+        <h1 className="wolf-title"><img src="/brand/role-werewolf.webp" alt="" /> {tw.name}</h1>
         <p className="lead">{tw.lead}</p>
       </div>
 

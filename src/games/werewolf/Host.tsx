@@ -124,7 +124,7 @@ function Room({ session }: { session: HostSession }) {
         <>
           <WinnerBanner winner={view.winner} />
           {view.ending && <section className="card"><StoryText story={{ items: view.ending }} show /></section>}
-          <PlayerChips players={view.players} />
+          <PlayerChips players={view.players} games={view.games} />
           <div className="controls">
             <Link className="btn btn-ghost" to="/"><Icon name="home" /> {th.menu}</Link>
             <span className="spacer" />

@@ -2329,13 +2329,6 @@ body.in-game .footer {
   color: var(--turquoise-dark);
 }
 
-.game-emoji {
-  display: grid;
-  place-items: center;
-  height: 170px;
-  font-size: 5.6rem;
-  line-height: 1;
-}
 
 /* ---------- Werewolf ---------- */
 
@@ -2515,9 +2508,45 @@ body.in-game .footer {
   margin: 0.15rem 0 0;
 }
 
-.role-emoji {
-  font-size: 2rem;
-  line-height: 1.2;
+.role-thumb {
+  flex: none;
+  width: 64px;
+  height: 76px;
+  object-fit: contain;
+}
+
+.night-role,
+.wolf-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.wolf-title {
+  justify-content: center;
+}
+
+.night-role img {
+  width: 64px;
+  height: 72px;
+  object-fit: contain;
+}
+
+.wolf-title img {
+  height: 2.4em;
+}
+
+.player-chips small {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.player-chips small img {
+  width: 34px;
+  height: 38px;
+  margin: -0.2rem 0;
+  object-fit: contain;
 }
 
 .team {
@@ -2625,10 +2654,18 @@ body.in-game .footer {
   text-align: center;
 }
 
-.winner-emoji {
-  display: block;
-  font-size: 5rem;
-  line-height: 1.2;
+.winner-art {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 0.6rem;
+  margin-bottom: 0.6rem;
+}
+
+.winner-art img {
+  min-width: 0;
+  height: clamp(110px, 24vh, 220px);
+  object-fit: contain;
 }
 
 /* HP pemain */
@@ -2748,9 +2785,11 @@ body.in-game .footer {
   margin: 0.4rem 0;
 }
 
-.role-card-emoji {
-  font-size: 4rem;
-  line-height: 1.1;
+/* Di HP pendek gambarnya mengecil supaya contoh kalimat tetap muat. */
+.role-card-art {
+  width: 100%;
+  height: clamp(64px, calc(56vh - 305px), 210px);
+  object-fit: contain;
 }
 
 .say-lines {

@@ -147,6 +147,8 @@ export default function HostPlay({ view, clock, busy, act }: { view: HostView; c
           <div className="role-card">
             <RoleCard
               role={card.role}
+              name={card.name}
+              games={view.games}
               mates={view.players.filter((p) => p.role === 'werewolf' && p.id !== card.id).map((p) => p.name)}
             />
           </div>

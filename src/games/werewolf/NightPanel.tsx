@@ -4,7 +4,8 @@ import { useT } from '../../i18n'
 import { BiText } from '../change-course/SceneView'
 import { NIGHT_CALLS, bi } from './bank'
 import type { Act } from './HostLobby'
-import { Picker, RoleName } from './parts'
+import { Picker } from './parts'
+import { roleArt } from './roles'
 import type { HostView } from './types'
 
 const POTIONS = ['heal', 'poison'] as const
@@ -44,7 +45,7 @@ export default function NightPanel(props: { view: HostView; busy: boolean; act: 
   return (
     <section className="card night-step">
       <div className="card-head">
-        <h2><RoleName id={step.role} /></h2>
+        <h2 className="night-role"><img src={roleArt(step.role)} alt="" /> {tw.roles[step.role].name}</h2>
         <span className="badge">{at + 1}/{steps.length}</span>
       </div>
       <p className="muted small">{th.readAloud}</p>
