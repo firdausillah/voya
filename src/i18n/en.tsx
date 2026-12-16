@@ -35,6 +35,7 @@ const en: Dict = {
     gamesLead: 'Pick a game, then get your class talking.',
     games: {
       islandHopping: 'Sail from island to island while building a story together. Each player adds one sentence using the word that appears.',
+      changeCourse: 'Act out a funny situation. When the bell rings, the player changes what they just said, then the story goes on.',
       describeIt: 'Describe an object without saying its name.',
       wouldYouRather: 'Pick one of two options, then explain your reason.',
       hotSeat: 'One player sits in the hot seat and answers questions from the group.',
@@ -121,6 +122,7 @@ const en: Dict = {
     imgFailed: (name: string, status: number) => `${name} failed (${status}).`,
     noWords: "The AI didn't return any words. Try again or use an offline theme.",
     noMoreWords: "The AI didn't return extra words. Try again.",
+    noScenes: "The AI didn't return a playable scene. Try again.",
   },
 
   pos: {
@@ -258,6 +260,61 @@ const en: Dict = {
       menu: 'Menu',
       newTheme: 'New theme',
       replay: 'Play again (same theme)',
+    },
+  },
+
+  changeCourse: {
+    name: 'Change Course',
+    loading: ['Setting the stage…', 'Looking for a strange problem…', 'Handing out roles…', 'Almost showtime!'],
+    setup: {
+      lead: 'A short role-play in a funny situation. When the bell rings, the last thing said must change!',
+      howTo: [
+        'The app gives you a place, a problem, and roles.',
+        'Players talk to each other in character.',
+        'The bell rings: the player changes what they just said, then the story goes on.',
+      ],
+      retry: 'Try again, or pick a ready-made scene below.',
+      players: 'Players on stage',
+      playersDesc: 'How many perform together, not the whole class. The number of characters follows this.',
+      bellRule: {
+        beginner: 'When the bell rings, the player changes one word.',
+        intermediate: 'When the bell rings, the player changes the whole sentence.',
+        advanced: 'When the bell rings, the player changes the sentence or the emotion.',
+      },
+      timer: 'Timer per scene',
+      theme: 'Scenes from AI',
+      themeDesc: 'Type a theme, or leave it empty for a surprise.',
+      placeholder: { en: 'Example: At the airport', id: 'Example: Di bandara' },
+      needAi: (
+        <>
+          New scenes on your own theme need AI. <Link to="/pengaturan">Add an API key</Link> first, or use a ready-made
+          scene below.
+        </>
+      ),
+      offline: 'Ready-made scenes (no AI)',
+      offlineDesc: 'Click one to start right away.',
+      start: 'Create scenes',
+      startOffline: 'Start with a random scene',
+    },
+    scene: {
+      pill: 'The scene',
+      lead: 'Read the scene aloud, then hand out the roles. Player A speaks first.',
+      opening: 'Player A starts with…',
+      vocab: 'Helpful words',
+      back: 'Game setup',
+      another: 'Another scene',
+      play: 'Start the scene',
+    },
+    play: {
+      bell: 'BELL!',
+      bellKey: 'Click or press Space',
+      wrapUp: 'Find an ending!',
+      help: 'Help',
+      helpTitle: 'You could say…',
+      helpIdeas: 'Use a line as it is, or change it',
+      moreIdeas: 'More ideas',
+      finish: 'Finish',
+      newScene: 'New scene',
     },
   },
 
@@ -405,6 +462,28 @@ const en: Dict = {
             <li>
               Click <Icon name="flag" /> Finish anytime to see the word recap.
             </li>
+          </ol>
+        </section>
+
+        <section className="card guide">
+          <h2>
+            <Icon name="bell" /> How to play Change Course
+          </h2>
+          <ol>
+            <li>
+              Set the language, level, timer, and <strong>players on stage</strong> (2–6). Switching pairs or running a
+              team battle is up to you.
+            </li>
+            <li>Type a theme for AI scenes, or click a ready-made scene.</li>
+            <li>Read the scene aloud, hand out the roles, then click Start the scene. Player A speaks first.</li>
+            <li>
+              Ring the <Icon name="bell" /> bell (or press <kbd>Space</kbd>) after an interesting line. The player
+              changes that line, then the story goes on. You can ring several times in a row.
+            </li>
+            <li>
+              Someone is stuck? Click <Icon name="bulb" /> Help (or press <kbd>H</kbd>).
+            </li>
+            <li>The bell is not for correcting grammar. Note mistakes and discuss them after the scene.</li>
           </ol>
         </section>
       </>

@@ -7,7 +7,8 @@ import Icon from '../components/Icon'
 
 interface GameCard {
   id: keyof Dict['home']['games']
-  title: string
+  /** Nama tetap, atau diambil dari kamus kalau namanya diterjemahkan. */
+  title: string | ((t: Dict) => string)
   art: string
   color: string
   path?: string
@@ -15,6 +16,7 @@ interface GameCard {
 
 const GAMES: GameCard[] = [
   { id: 'islandHopping', title: 'Island Hopping', art: '/brand/game-island-hopping.webp', color: 'var(--ocean)', path: '/game/island-hopping' },
+  { id: 'changeCourse', title: (t) => t.changeCourse.name, art: '/brand/game-change-course.webp', color: 'var(--coral)', path: '/game/change-course' },
   { id: 'describeIt', title: 'Describe It', art: '/brand/game-describe-it.webp', color: 'var(--sun)' },
   { id: 'wouldYouRather', title: 'Would You Rather', art: '/brand/game-would-you-rather.webp', color: 'var(--turquoise)' },
   { id: 'hotSeat', title: 'Hot Seat', art: '/brand/game-hot-seat.webp', color: 'var(--coral)' },
@@ -88,7 +90,7 @@ export default function Home() {
               <div className="game-art-wrap">
                 <img className="game-art" src={g.art} alt="" />
               </div>
-              <h2>{g.title}</h2>
+              <h2>{typeof g.title === 'string' ? g.title : g.title(t)}</h2>
               <p>{t.home.games[g.id]}</p>
             </>
           )

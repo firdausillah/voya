@@ -1,9 +1,8 @@
-import { LEVELS, MAX_WORDS, MIN_WORDS, ROUND_OPTIONS, wordPlan } from './types'
-import type { GameConfig, TargetLang } from './types'
+import { MAX_WORDS, MIN_WORDS, ROUND_OPTIONS, wordPlan } from './types'
+import type { GameConfig } from './types'
+import { LevelCard, PlayersCard, TargetCard, TimerCard } from '../../components/SetupCards'
 import Icon from '../../components/Icon'
 import { useT } from '../../i18n'
-
-const TARGETS: TargetLang[] = ['en', 'id']
 
 export default function SetupStep(props: {
   config: GameConfig
@@ -24,44 +23,9 @@ export default function SetupStep(props: {
         <p className="lead">{ts.lead}</p>
       </div>
 
-      <section className="card">
-        <h2><Icon name="globe" /> {ts.target}</h2>
-        <p className="muted small">{ts.targetDesc}</p>
-        <div className="choice-grid choice-grid-2">
-          {TARGETS.map((lang) => (
-            <button
-              key={lang}
-              className={`choice choice-lang ${config.target === lang ? 'active' : ''}`}
-              onClick={() => set({ target: lang })}
-              aria-pressed={config.target === lang}
-            >
-              <span className="lang-badge">{t.langShort[lang]}</span>
-              <strong>{ts.targets[lang].label}</strong>
-              <small>{ts.targets[lang].desc}</small>
-            </button>
-          ))}
-        </div>
-      </section>
+      <TargetCard value={config.target} onChange={(target) => set({ target })} />
 
-      <section className="card">
-        <h2><Icon name="users" /> {ts.players}</h2>
-        <div className="stepper">
-          <button className="btn btn-round" onClick={() => set({ players: Math.max(1, config.players - 1) })} aria-label={ts.minus}>
-            −
-          </button>
-          <input
-            type="number"
-            min={1}
-            max={60}
-            value={config.players}
-            onChange={(e) => set({ players: Math.min(60, Math.max(1, Number(e.target.value) || 1)) })}
-            aria-label={ts.players}
-          />
-          <button className="btn btn-round" onClick={() => set({ players: Math.min(60, config.players + 1) })} aria-label={ts.plus}>
-            +
-          </button>
-        </div>
-      </section>
+      <PlayersCard title={ts.players} min={1} max={60} value={config.players} onChange={(players) => set({ players })} />
 
       <section className="card">
         <h2><Icon name="repeat" /> {ts.rounds}</h2>
@@ -91,60 +55,9 @@ export default function SetupStep(props: {
         )}
       </section>
 
-      <section className="card">
-        <h2><Icon name="target" /> {ts.level}</h2>
-        <div className="choice-grid">
-          {LEVELS.map((l) => (
-            <button
-              key={l.id}
-              className={`choice ${config.level === l.id ? 'active' : ''}`}
-              onClick={() => set({ level: l.id })}
-            >
-              <img className="choice-art" src={l.art} alt="" />
-              <strong>{l.label}</strong>
-              <small>{ts.levels[l.id]}</small>
-            </button>
-          ))}
-        </div>
-      </section>
+      <LevelCard value={config.level} onChange={(level) => set({ level })} />
 
-      <section className="card">
-        <h2><Icon name="timer" /> {ts.timer}</h2>
-        <label className="switch-row">
-          <span className={`switch ${config.timerOn ? 'on' : ''}`}>
-            <input type="checkbox" checked={config.timerOn} onChange={(e) => set({ timerOn: e.target.checked })} />
-            <span className="knob" />
-          </span>
-          <span>{config.timerOn ? ts.timerOn : ts.timerOff}</span>
-        </label>
-        {config.timerOn && (
-          <div className="timer-setup">
-            <label>
-              {ts.duration}
-              <input
-                type="number"
-                min={0.25}
-                max={30}
-                step={0.25}
-                value={config.timerMinutes}
-                onChange={(e) => set({ timerMinutes: Math.min(30, Math.max(0.25, Number(e.target.value) || 1)) })}
-              />
-              {ts.minutesUnit}
-            </label>
-            <div className="chips">
-              {[0.5, 1, 2, 3].map((m) => (
-                <button
-                  key={m}
-                  className={`chip ${config.timerMinutes === m ? 'active' : ''}`}
-                  onClick={() => set({ timerMinutes: m })}
-                >
-                  {m < 1 ? ts.seconds(m * 60) : ts.minutes(m)}
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
-      </section>
+      <TimerCard title={ts.timer} timerOn={config.timerOn} timerMinutes={config.timerMinutes} onChange={set} />
 
       <div className="step-actions">
         <button className="btn btn-primary btn-lg" onClick={props.onNext}>

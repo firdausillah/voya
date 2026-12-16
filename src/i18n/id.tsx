@@ -34,6 +34,7 @@ const id = {
     gamesLead: 'Pilih satu permainan, lalu ajak kelasmu mulai bicara.',
     games: {
       islandHopping: 'Berlayar dari pulau ke pulau sambil membangun cerita bersama. Tiap pemain menambah satu kalimat dari kata yang muncul.',
+      changeCourse: 'Main peran dalam situasi lucu. Begitu bel berbunyi, pemain mengganti ucapan terakhirnya, lalu cerita lanjut.',
       describeIt: 'Jelaskan sebuah benda tanpa menyebut namanya.',
       wouldYouRather: 'Pilih satu dari dua pilihan, lalu ceritakan alasanmu.',
       hotSeat: 'Satu pemain duduk di kursi panas dan menjawab pertanyaan teman-temannya.',
@@ -120,6 +121,7 @@ const id = {
     imgFailed: (name: string, status: number) => `${name} gagal (${status}).`,
     noWords: 'AI tidak menghasilkan kata. Coba lagi atau pakai tema offline.',
     noMoreWords: 'AI tidak menghasilkan kata tambahan. Coba lagi.',
+    noScenes: 'AI tidak menghasilkan situasi yang bisa dimainkan. Coba lagi.',
   },
 
   /** Nama kelas kata, untuk label di kartu kata. */
@@ -258,6 +260,61 @@ const id = {
       menu: 'Menu',
       newTheme: 'Tema baru',
       replay: 'Main lagi (tema sama)',
+    },
+  },
+
+  changeCourse: {
+    name: 'Ganti Haluan',
+    loading: ['Menyiapkan panggung…', 'Mencari masalah yang aneh…', 'Membagi peran…', 'Sebentar lagi mulai!'],
+    setup: {
+      lead: 'Main peran singkat dalam situasi lucu. Begitu bel berbunyi, ucapan terakhir harus diganti!',
+      howTo: [
+        'Aplikasi memberi tempat, masalah, dan peran.',
+        'Pemain berdialog sesuai perannya.',
+        'Bel berbunyi: pemain mengganti ucapan terakhirnya, lalu cerita lanjut.',
+      ],
+      retry: 'Coba lagi, atau pilih situasi siap pakai di bawah.',
+      players: 'Jumlah pemain di panggung',
+      playersDesc: 'Yang tampil bersamaan, bukan jumlah seluruh kelas. Jumlah tokoh mengikuti angka ini.',
+      bellRule: {
+        beginner: 'Saat bel berbunyi, pemain mengganti satu kata.',
+        intermediate: 'Saat bel berbunyi, pemain mengganti satu kalimat.',
+        advanced: 'Saat bel berbunyi, pemain mengganti kalimat atau emosinya.',
+      },
+      timer: 'Timer per adegan',
+      theme: 'Situasi dari AI',
+      themeDesc: 'Ketik tema yang kamu mau, atau kosongkan untuk situasi kejutan.',
+      placeholder: { en: 'Contoh: At the airport', id: 'Contoh: Di bandara' },
+      needAi: (
+        <>
+          Situasi baru sesuai tema butuh AI. <Link to="/pengaturan">Isi API key</Link> dulu, atau pakai situasi siap
+          pakai di bawah.
+        </>
+      ),
+      offline: 'Situasi siap pakai (tanpa AI)',
+      offlineDesc: 'Klik salah satu untuk langsung mulai.',
+      start: 'Buat situasi',
+      startOffline: 'Mulai dengan situasi acak',
+    },
+    scene: {
+      pill: 'Situasi',
+      lead: 'Bacakan situasinya, lalu bagi peran. Pemain A bicara pertama.',
+      opening: 'Pemain A memulai dengan…',
+      vocab: 'Kosakata yang membantu',
+      back: 'Pengaturan game',
+      another: 'Situasi lain',
+      play: 'Mulai adegan',
+    },
+    play: {
+      bell: 'BEL!',
+      bellKey: 'Klik atau tekan Spasi',
+      wrapUp: 'Cari penutup!',
+      help: 'Bantuan',
+      helpTitle: 'Bisa lanjut dengan…',
+      helpIdeas: 'Pakai langsung, atau ubah sesukamu',
+      moreIdeas: 'Ide lain',
+      finish: 'Selesai',
+      newScene: 'Situasi baru',
     },
   },
 
@@ -408,6 +465,28 @@ const id = {
             <li>
               Klik <Icon name="flag" /> Selesai kapan saja untuk melihat rekap kata.
             </li>
+          </ol>
+        </section>
+
+        <section className="card guide">
+          <h2>
+            <Icon name="bell" /> Cara main Ganti Haluan
+          </h2>
+          <ol>
+            <li>
+              Atur bahasa, level, timer, dan <strong>jumlah pemain di panggung</strong> (2–6). Ganti pasangan atau
+              tanding antartim bebas kamu atur sendiri.
+            </li>
+            <li>Ketik tema untuk situasi dari AI, atau klik salah satu situasi siap pakai.</li>
+            <li>Bacakan situasinya, bagi peran, lalu klik Mulai adegan. Pemain A bicara pertama.</li>
+            <li>
+              Tekan <Icon name="bell" /> bel (atau <kbd>Spasi</kbd>) setelah ucapan yang menarik. Pemain mengganti
+              ucapan itu, lalu cerita lanjut. Boleh beberapa kali berturut-turut.
+            </li>
+            <li>
+              Pemain buntu? Klik <Icon name="bulb" /> Bantuan (atau <kbd>H</kbd>).
+            </li>
+            <li>Bel bukan untuk mengoreksi grammar. Catat kesalahannya dan bahas setelah adegan selesai.</li>
           </ol>
         </section>
       </>

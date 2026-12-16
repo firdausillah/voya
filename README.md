@@ -1,6 +1,6 @@
 # VOYA
 
-VOYA: web app berisi permainan untuk kelas speaking. Tampilan tersedia dalam Bahasa Indonesia dan English, dan setiap game bisa melatih bahasa Inggris (untuk penutur Indonesia) atau bahasa Indonesia (BIPA, untuk penutur Inggris). Game pertama: **Island Hopping**.
+VOYA: web app berisi permainan untuk kelas speaking. Tampilan tersedia dalam Bahasa Indonesia dan English, dan setiap game bisa melatih bahasa Inggris (untuk penutur Indonesia) atau bahasa Indonesia (BIPA, untuk penutur Inggris). Game yang sudah bisa dimainkan: **Island Hopping** dan **Ganti Haluan** (Change Course).
 
 ## Menjalankan di komputer
 
@@ -35,6 +35,7 @@ src/
   pages/          Menu, Pengaturan, Panduan
   games/
     island-hopping/  game Island Hopping (setup → tema → main → rekap)
+    change-course/   game Ganti Haluan (setup → situasi → main dengan bel)
   i18n/           kamus bahasa tampilan: id.tsx (sumber) dan en.tsx (wajib lengkap, dicek TypeScript)
 public/brand/     aset VOYA (WebP): logo, pose maskot, ilustrasi game, level, tema
 brand-src/        master PNG + skrip: `cut_logos.py` (potong logo dari lembar gaya),

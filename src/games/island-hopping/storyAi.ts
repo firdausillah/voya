@@ -3,9 +3,9 @@ import { t } from '../../i18n'
 import { supportLang } from './types'
 import type { Level, StoryIntro, StoryWord, TargetLang, ThemeIdea, WordKind } from './types'
 
-const LANG_NAME: Record<TargetLang, string> = { en: 'English', id: 'Indonesian (Bahasa Indonesia)' }
+export const LANG_NAME: Record<TargetLang, string> = { en: 'English', id: 'Indonesian (Bahasa Indonesia)' }
 
-const LEVEL_GUIDE: Record<TargetLang, Record<Level, string>> = {
+export const LEVEL_GUIDE: Record<TargetLang, Record<Level, string>> = {
   en: {
     beginner:
       'Beginner (CEFR A1-A2): very common, everyday words; short simple example sentences (max ~10 words); simple sentence starters.',

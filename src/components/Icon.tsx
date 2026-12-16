@@ -163,6 +163,12 @@ const ICONS = {
   plus: <path d="M12 5v14M5 12h14" />,
   pause: <path d="M8.5 5.5v13M15.5 5.5v13" />,
   reset: <path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5L4.5 9M4.5 4.5V9H9" />,
+  bell: (
+    <>
+      <path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7" />
+      <path d="M10 20a2.2 2.2 0 0 0 4 0" />
+    </>
+  ),
   globe: (
     <>
       <circle cx="12" cy="12" r="8.5" />

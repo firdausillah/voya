@@ -35,7 +35,16 @@ function fmt(sec: number) {
  * Hitung mundur per giliran. Pasang dengan `key` yang berubah tiap giliran
  * supaya otomatis mulai ulang.
  */
-export default function Timer({ seconds }: { seconds: number }) {
+export default function Timer({
+  seconds,
+  warnAt = 10,
+  warnLabel,
+}: {
+  seconds: number
+  /** Sisa detik saat timer mulai memperingatkan. */
+  warnAt?: number
+  warnLabel?: string
+}) {
   const [left, setLeft] = useState(seconds)
   const [running, setRunning] = useState(true)
   const beeped = useRef(false)
@@ -55,12 +64,12 @@ export default function Timer({ seconds }: { seconds: number }) {
   }, [left])
 
   const pct = seconds > 0 ? (left / seconds) * 100 : 0
-  const state = left === 0 ? 'done' : left <= 10 ? 'warn' : 'ok'
+  const state = left === 0 ? 'done' : left <= warnAt ? 'warn' : 'ok'
 
   return (
     <div className={`timer timer-${state}`}>
       <div className="timer-bar" style={{ width: `${pct}%` }} />
-      <span className="timer-text"><Icon name="timer" /> {left === 0 ? t.timer.done : fmt(left)}</span>
+      <span className="timer-text"><Icon name="timer" /> {left === 0 ? t.timer.done : fmt(left)}{state === 'warn' && warnLabel ? ` · ${warnLabel}` : ''}</span>
       {left > 0 && (
         <button className="icon-btn" onClick={() => setRunning((r) => !r)} title={running ? t.timer.pause : t.timer.resume} aria-label={running ? t.timer.pause : t.timer.resume}>
           <Icon name={running ? 'pause' : 'play'} />

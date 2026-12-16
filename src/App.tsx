@@ -4,6 +4,7 @@ import SettingsPage from './pages/SettingsPage'
 import Guide from './pages/Guide'
 import NotFound from './pages/NotFound'
 import IslandHopping from './games/island-hopping/IslandHopping'
+import ChangeCourse from './games/change-course/ChangeCourse'
 import { hasAiKey, useSettings } from './lib/settings'
 import { useT } from './i18n'
 import Icon from './components/Icon'
@@ -42,6 +43,7 @@ export default function App() {
           <Route path="/pengaturan" element={<SettingsPage />} />
           <Route path="/panduan" element={<Guide />} />
           <Route path="/game/island-hopping" element={<IslandHopping />} />
+          <Route path="/game/change-course" element={<ChangeCourse />} />
           <Route path="/game/chain-story" element={<Navigate to="/game/island-hopping" replace />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
