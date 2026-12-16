@@ -168,6 +168,20 @@ function kill(room, id, cause) {
   return p
 }
 
+/** Kabar pagi, disusun dari semua korban malam ini (termasuk yang ditandai lewat daftar pemain). @param {Room} room */
+function morningNews(room) {
+  const items = room.players
+    .filter((p) => p.fresh && !p.alive)
+    .flatMap((p) => (p.cause === 'shot' ? [fact(room, 'shot', p.name)] : [fact(room, 'death', p.name), take(room, 'deaths', p.name)]))
+  if (items.length) tell(room, 'death', items)
+  else tell(room, 'calm', [fact(room, 'calm'), take(room, 'calm')])
+}
+
+/** @param {Room} room @param {Player} p */
+function voteNews(room, p) {
+  tell(room, 'vote', [fact(room, 'vote', p.name), take(room, 'votes', p.name)])
+}
+
 /** @param {Room} room */
 function settle(room) {
   for (const p of room.players) p.fresh = false
@@ -224,9 +238,11 @@ const HOST_ACTIONS = {
     const ids = [...new Set(Array.isArray(body.dead) ? body.dead : [])]
     remember(room)
     room.time = 'dawn'
-    const dead = ids.map((id) => kill(room, id, 'night'))
-    if (dead.length) tell(room, 'death', dead.flatMap((p) => [fact(room, 'death', p.name), take(room, 'deaths', p.name)]))
-    else tell(room, 'calm', [fact(room, 'calm'), take(room, 'calm')])
+    for (const id of ids) kill(room, id, 'night')
+    // Yang ditandai lewat daftar pemain selama malam ikut dihitung.
+    const hunter = room.players.find((p) => p.fresh && !p.alive && p.role === 'hunter')
+    if (hunter) room.pendingHunter = hunter.id
+    morningNews(room)
   },
   day(room, body) {
     need(room, 'dawn')
@@ -244,13 +260,15 @@ const HOST_ACTIONS = {
     need(room, 'day')
     if (room.pendingHunter) throw new ApiError('hunterFirst')
     remember(room)
+    // Host menandai lewat daftar pemain, lalu menekan "Tidak ada yang keluar": anggap itu hasil voting.
+    const marked = body.id ? undefined : room.players.find((p) => p.fresh && p.cause === 'host')
     settle(room)
     room.time = 'dusk'
     room.timerEndsAt = 0
-    if (body.id) {
-      const { name } = kill(room, body.id, 'vote')
-      tell(room, 'vote', [fact(room, 'vote', name), take(room, 'votes', name)])
-    } else tell(room, 'noVote', [fact(room, 'noVote'), take(room, 'noVote')])
+    if (marked) marked.alive = true
+    const out = marked?.id ?? body.id
+    if (out) voteNews(room, kill(room, out, 'vote'))
+    else tell(room, 'noVote', [fact(room, 'noVote'), take(room, 'noVote')])
   },
   shot(room, body) {
     if (room.phase !== 'play' || !room.pendingHunter) throw new ApiError('outdated', 409)
@@ -268,11 +286,23 @@ const HOST_ACTIONS = {
     if (!p) throw new ApiError('badRequest')
     remember(room)
     if (p.alive) {
-      kill(room, p.id, 'host')
-      p.fresh = false
+      if (room.time === 'night') {
+        // Korban malam ini: dirahasiakan sampai kabar pagi, dan Hunter baru beraksi saat itu.
+        Object.assign(p, { alive: false, cause: 'night', diedRound: room.round, fresh: true })
+      } else if (room.time === 'dawn') {
+        kill(room, p.id, 'night')
+        morningNews(room)
+      } else if (room.time === 'dusk' && room.story?.kind === 'noVote') {
+        voteNews(room, kill(room, p.id, 'vote'))
+      } else {
+        kill(room, p.id, 'host')
+        p.fresh = room.time === 'day'
+      }
     } else {
+      const wasNews = p.fresh && room.time === 'dawn'
       Object.assign(p, { alive: true, cause: '', diedRound: 0, fresh: false })
       if (room.pendingHunter === p.id) room.pendingHunter = null
+      if (wasNews) morningNews(room)
     }
   },
   potion(room, body) {
@@ -348,7 +378,7 @@ function publicView(room) {
     ending,
     players: room.players.map((p) => {
       // Korban malam ini baru diumumkan setelah ceritanya dibacakan.
-      const secretDeath = p.fresh && room.time === 'dawn'
+      const secretDeath = p.fresh && (room.time === 'night' || room.time === 'dawn')
       const alive = p.alive || secretDeath
       return {
         name: p.name,
@@ -361,13 +391,14 @@ function publicView(room) {
 
 /** @param {Room} room @param {Player} me */
 function playerView(room, me) {
-  const ghost = !me.alive
+  // Korban malam ini baru tahu saat pagi; dia masih bisa dipanggil malam ini.
+  const ghost = !me.alive && !(me.fresh && room.time === 'night')
   return {
     ...publicView(room),
     me: {
       name: me.name,
       role: me.role,
-      alive: me.alive,
+      alive: !ghost,
       mates:
         me.role === 'werewolf' ? room.players.filter((p) => p.role === 'werewolf' && p !== me).map((p) => p.name) : [],
       lines: me.role ? room.content.lines[me.role] : [],

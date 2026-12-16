@@ -21,6 +21,9 @@ export default function HostPlay({ view, clock, busy, act }: { view: HostView; c
   const closeHelp = useCallback(() => setHelp(false), [])
   const seconds = config.timerOn ? Math.round(config.timerMinutes * 60) : 0
   const hunter = view.players.find((p) => p.id === view.pendingHunter)
+  /** Pemenang diumumkan siang hari, setelah semua bangun dan ceritanya dibacakan. */
+  const dawnWin = view.time === 'dawn' && !!view.suggestion
+  const winner = view.time === 'night' || view.time === 'dawn' ? null : view.suggestion
   const addMinute = () => {
     const left = Math.max(0, Math.round((view.timerEndsAt - Date.now() - clock) / 1000))
     void act('timer', { seconds: left + 60 })
@@ -28,16 +31,6 @@ export default function HostPlay({ view, clock, busy, act }: { view: HostView; c
 
   return (
     <>
-      {view.suggestion && (
-        <section className="card wolf-alert">
-          <h2>🏁 {tw.wins[view.suggestion]}</h2>
-          <p>{th.winReason[view.suggestion]}</p>
-          <button className="btn btn-primary btn-lg" disabled={busy} onClick={() => act('finish', { winner: view.suggestion })}>
-            {th.announce}
-          </button>
-        </section>
-      )}
-
       {view.story && (
         <section className="card wolf-story">
           <h2><Icon name="scroll" /> {th.stories[view.story.kind]}</h2>
@@ -60,6 +53,16 @@ export default function HostPlay({ view, clock, busy, act }: { view: HostView; c
         </section>
       )}
 
+      {winner && (
+        <section className="card wolf-alert">
+          <h2>🏁 {tw.wins[winner]}</h2>
+          <p>{th.winReason[winner]}</p>
+          <button className="btn btn-primary btn-lg" disabled={busy} onClick={() => act('finish', { winner: winner })}>
+            {th.announce}
+          </button>
+        </section>
+      )}
+
       {view.time === 'cards' && (
         <section className="card">
           <h2><Icon name="eye" /> {th.cardsTitle}</h2>
@@ -73,12 +76,12 @@ export default function HostPlay({ view, clock, busy, act }: { view: HostView; c
       {view.time === 'dawn' && (
         <section className="card">
           <h2>🌅 {th.dawnTitle}</h2>
-          <p>{th.dawnDesc}</p>
-          <button className="btn btn-primary btn-lg" disabled={busy} onClick={() => act('day', { seconds })}>{th.startDay} ☀️</button>
+          <p>{dawnWin ? th.dawnWin : th.dawnDesc}</p>
+          <button className="btn btn-primary btn-lg" disabled={busy} onClick={() => act('day', { seconds: dawnWin ? 0 : seconds })}>{dawnWin ? th.goDay : th.startDay} ☀️</button>
         </section>
       )}
 
-      {view.time === 'day' && (
+      {view.time === 'day' && !winner && (
         <section className="card">
           <div className="card-head">
             <h2>☀️ {th.dayTitle}</h2>
@@ -105,7 +108,7 @@ export default function HostPlay({ view, clock, busy, act }: { view: HostView; c
         </section>
       )}
 
-      {view.time === 'dusk' && !hunter && (
+      {view.time === 'dusk' && !hunter && !winner && (
         <section className="card">
           <h2>🌆 {th.duskTitle}</h2>
           <button className="btn btn-primary btn-lg" disabled={busy} onClick={() => act('night')}>
