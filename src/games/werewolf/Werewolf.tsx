@@ -1,0 +1,210 @@
+import { useEffect, useState } from 'react'
+import type { FormEvent } from 'react'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import Icon from '../../components/Icon'
+import { LevelCard, PlayersCard, TargetCard, TimerCard } from '../../components/SetupCards'
+import { useT } from '../../i18n'
+import { hasAiKey, useSettings } from '../../lib/settings'
+import { callServer, hostSession, playerSession } from './api'
+import type { RoomError } from './api'
+import { bankContent } from './bank'
+import { loadConfig, saveConfig } from './config'
+import { ErrorNotice, RoleSummary } from './parts'
+import { FULL_FROM, MAX_PLAYERS, MIN_PLAYERS, suggestRoles } from './roles'
+import type { HostView, RoleSet, WolfConfig } from './types'
+
+const SETS: RoleSet[] = ['basic', 'full']
+
+/** Halaman depan Werewolf: gabung dengan kode, atau jadi host. */
+export default function Werewolf() {
+  const tw = useT().werewolf
+  const [params] = useSearchParams()
+  const invited = (params.get('kode') ?? '').replace(/\D/g, '').slice(0, 4)
+  const [hosting, setHosting] = useState(false)
+  const host = hostSession.get()
+  const player = playerSession.get()
+
+  return (
+    <div className="step">
+      <div className="step-head">
+        <h1>🐺 {tw.name}</h1>
+        <p className="lead">{tw.lead}</p>
+      </div>
+
+      {(host || player) && (
+        <div className="notice">
+          <span className="notice-icon"><Icon name="refresh" /></span>
+          <div>
+            {host && <Link to="/game/werewolf/host">{tw.entry.resumeHost(host.code)}</Link>}
+            {host && player && ' · '}
+            {player && <Link to="/game/werewolf/main">{tw.entry.resumePlayer(player.code)}</Link>}
+          </div>
+        </div>
+      )}
+
+      {!hosting && <JoinCard initialCode={invited} />}
+
+      {hosting ? (
+        <HostSetup />
+      ) : (
+        <section className="card wolf-host-cta">
+          <div>
+            <h2><Icon name="users" /> {tw.entry.hostTitle}</h2>
+            <p className="muted">{tw.entry.hostDesc}</p>
+          </div>
+          <button className="btn btn-secondary" onClick={() => setHosting(true)}>{tw.entry.hostButton}</button>
+        </section>
+      )}
+    </div>
+  )
+}
+
+function JoinCard({ initialCode }: { initialCode: string }) {
+  const tw = useT().werewolf
+  const navigate = useNavigate()
+  const [code, setCode] = useState(initialCode)
+  const [name, setName] = useState('')
+  const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
+
+  const join = async (e: FormEvent) => {
+    e.preventDefault()
+    setBusy(true)
+    setError('')
+    try {
+      const res = await callServer<{ id: string; key: string }>({ action: 'join', code, name })
+      playerSession.set({ code, id: res.id, key: res.key })
+      navigate('/game/werewolf/main')
+    } catch (err) {
+      setError((err as RoomError).code)
+      setBusy(false)
+    }
+  }
+
+  return (
+    <section className="card">
+      <h2><Icon name="key" /> {tw.entry.joinTitle}</h2>
+      <ErrorNotice code={error} />
+      <form className="join-form" onSubmit={join}>
+        <label>
+          {tw.entry.code}
+          <input
+            className="code-input"
+            type="text"
+            inputMode="numeric"
+            autoComplete="off"
+            maxLength={4}
+            placeholder="1234"
+            value={code}
+            onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))}
+          />
+        </label>
+        <label>
+          {tw.entry.nickname}
+          <input type="text" maxLength={16} autoComplete="off" value={name} onChange={(e) => setName(e.target.value)} />
+        </label>
+        <button className="btn btn-primary btn-lg" disabled={busy || code.length !== 4 || !name.trim()}>
+          {tw.entry.join} <Icon name="arrowRight" />
+        </button>
+      </form>
+    </section>
+  )
+}
+
+function HostSetup() {
+  const ts = useT().werewolf.setup
+  const navigate = useNavigate()
+  const aiReady = hasAiKey(useSettings())
+  const [config, setConfig] = useState<WolfConfig>(loadConfig)
+  const [theme, setTheme] = useState('')
+  const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
+  const set = (patch: Partial<WolfConfig>) => setConfig((c) => ({ ...c, ...patch }))
+
+  useEffect(() => saveConfig(config), [config])
+
+  const create = async () => {
+    setBusy(true)
+    setError('')
+    try {
+      const res = await callServer<{ key: string; view: HostView }>({
+        action: 'create',
+        config: { target: config.target, level: config.level, max: config.players, reveal: config.reveal },
+        content: bankContent(config.target),
+      })
+      hostSession.set({ code: res.view.code, hostKey: res.key, theme: theme.trim(), wantsAi: aiReady })
+      navigate('/game/werewolf/host')
+    } catch (err) {
+      setError((err as RoomError).code)
+      setBusy(false)
+    }
+  }
+
+  return (
+    <>
+      <PlayersCard
+        title={ts.players}
+        desc={ts.playersDesc}
+        min={MIN_PLAYERS}
+        max={MAX_PLAYERS}
+        value={config.players}
+        onChange={(players) => set({ players })}
+      />
+      <section className="card">
+        <h2><Icon name="box" /> {ts.set}</h2>
+        <div className="choice-grid choice-grid-2">
+          {SETS.map((id) => {
+            const tooFew = config.players < FULL_FROM
+            const locked = id === 'full' && tooFew
+            return (
+              <button
+                key={id}
+                className={`choice ${(tooFew ? 'basic' : config.set) === id ? 'active' : ''}`}
+                disabled={locked}
+                onClick={() => set({ set: id })}
+              >
+                <strong>{ts.sets[id].label}</strong>
+                <small>{locked ? ts.fullLocked(FULL_FROM) : ts.sets[id].desc}</small>
+              </button>
+            )
+          })}
+        </div>
+        <p className="muted small">{ts.preview(config.players)}</p>
+        <RoleSummary roles={suggestRoles(config.players, config.set)} />
+      </section>
+      <TargetCard value={config.target} onChange={(target) => set({ target })} />
+      <LevelCard value={config.level} onChange={(level) => set({ level })} />
+      <TimerCard title={ts.timer} timerOn={config.timerOn} timerMinutes={config.timerMinutes} onChange={set} />
+      <section className="card">
+        <h2><Icon name="eye" /> {ts.reveal}</h2>
+        <label className="switch-row">
+          <span className={`switch ${config.reveal ? 'on' : ''}`}>
+            <input type="checkbox" checked={config.reveal} onChange={(e) => set({ reveal: e.target.checked })} />
+            <span className="knob" />
+          </span>
+          <span>{config.reveal ? ts.revealOn : ts.revealOff}</span>
+        </label>
+      </section>
+      <section className="card">
+        <h2><Icon name="sparkle" /> {ts.theme}</h2>
+        <p className="muted small">{aiReady ? ts.themeDesc : ts.needAi}</p>
+        {aiReady && (
+          <input
+            type="text"
+            value={theme}
+            maxLength={120}
+            placeholder={ts.placeholder}
+            aria-label={ts.theme}
+            onChange={(e) => setTheme(e.target.value)}
+          />
+        )}
+      </section>
+      <ErrorNotice code={error} />
+      <div className="step-actions">
+        <button className="btn btn-primary btn-lg" disabled={busy} onClick={create}>
+          {ts.create} <Icon name="arrowRight" />
+        </button>
+      </div>
+    </>
+  )
+}

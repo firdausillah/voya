@@ -5,6 +5,10 @@ import Guide from './pages/Guide'
 import NotFound from './pages/NotFound'
 import IslandHopping from './games/island-hopping/IslandHopping'
 import ChangeCourse from './games/change-course/ChangeCourse'
+import Werewolf from './games/werewolf/Werewolf'
+import WerewolfHost from './games/werewolf/Host'
+import WerewolfPlayer from './games/werewolf/Player'
+import WerewolfDisplay from './games/werewolf/Display'
 import { hasAiKey, useSettings } from './lib/settings'
 import { useT } from './i18n'
 import Icon from './components/Icon'
@@ -44,6 +48,10 @@ export default function App() {
           <Route path="/panduan" element={<Guide />} />
           <Route path="/game/island-hopping" element={<IslandHopping />} />
           <Route path="/game/change-course" element={<ChangeCourse />} />
+          <Route path="/game/werewolf" element={<Werewolf />} />
+          <Route path="/game/werewolf/host" element={<WerewolfHost />} />
+          <Route path="/game/werewolf/main" element={<WerewolfPlayer />} />
+          <Route path="/game/werewolf/layar" element={<WerewolfDisplay />} />
           <Route path="/game/chain-story" element={<Navigate to="/game/island-hopping" replace />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

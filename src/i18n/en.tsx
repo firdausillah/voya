@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom'
 import Ext from '../components/Ext'
 import Icon from '../components/Icon'
+import { RoleList } from '../games/werewolf/parts'
+import werewolf from './werewolf.en'
 import type { Dict } from '.'
 
 /** English dictionary. Must have exactly the same keys as id.tsx (checked by TypeScript). */
@@ -33,9 +35,14 @@ const en: Dict = {
     soon: 'Coming soon',
     gamesTitle: 'Where shall we sail today?',
     gamesLead: 'Pick a game, then get your class talking.',
+    filters: { all: 'All', shared: 'One screen', phones: 'Everyone uses a phone' },
+    joinTitle: 'Got a game code?',
+    joinButton: 'Join',
+    joinLabel: '4-digit code',
     games: {
       islandHopping: 'Sail from island to island while building a story together. Each player adds one sentence using the word that appears.',
       changeCourse: 'Act out a funny situation. When the bell rings, the player changes what they just said, then the story goes on.',
+      werewolf: 'Find the werewolf hiding among the villagers. Everyone gets a secret role on their phone, then talks and accuses.',
       describeIt: 'Describe an object without saying its name.',
       wouldYouRather: 'Pick one of two options, then explain your reason.',
       hotSeat: 'One player sits in the hot seat and answers questions from the group.',
@@ -318,6 +325,8 @@ const en: Dict = {
     },
   },
 
+  werewolf,
+
   guide: {
     title: 'Moderator Guide',
     body: (
@@ -485,6 +494,43 @@ const en: Dict = {
             </li>
             <li>The bell is not for correcting grammar. Note mistakes and discuss them after the scene.</li>
           </ol>
+        </section>
+
+        <section className="card guide">
+          <h2>🐺 How to play Werewolf</h2>
+          <p className="muted">Every player uses their own phone. The host guides the game and does not play.</p>
+          <ol>
+            <li>
+              The host chooses <strong>Create a room</strong>, sets up the game, then shares the{' '}
+              <strong>4-digit code</strong>.
+            </li>
+            <li>Players open VOYA on their phones and enter the code and a name. The host can add players without a phone.</li>
+            <li>
+              Open the <strong>Class screen</strong> for the projector. The host's own screen is secret, so don't mirror
+              it.
+            </li>
+            <li>
+              Click <strong>Deal the roles</strong>. Players hold the button on their phone to see their role.
+            </li>
+            <li>
+              <strong>Night:</strong> everyone closes their eyes. The host calls each role, players answer by pointing,
+              then the host marks who is out.
+            </li>
+            <li>
+              <strong>Morning:</strong> a funny story is read aloud. Players who are out become <strong>ghosts</strong>{' '}
+              and read the next stories from their own phones.
+            </li>
+            <li>
+              <strong>Day:</strong> everyone discusses, then votes by raising hands. The host marks who leaves.
+            </li>
+            <li>Repeat until someone wins. The app tells the host, and the host announces it.</li>
+          </ol>
+          <p className="tip">
+            <Icon name="bulb" /> Marked the wrong person? Click <strong>Undo</strong>. With more than 15 people, two
+            groups with two hosts are often more fun because everyone speaks more.
+          </p>
+          <h3>All roles</h3>
+          <RoleList />
         </section>
       </>
     ),

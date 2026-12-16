@@ -1,0 +1,71 @@
+import { useState } from 'react'
+import Icon from '../../components/Icon'
+import { useT } from '../../i18n'
+import { BiText } from '../change-course/SceneView'
+import { NIGHT_CALLS, bi } from './bank'
+import type { Act } from './HostLobby'
+import { Picker, RoleName } from './parts'
+import type { HostView } from './types'
+
+const POTIONS = ['heal', 'poison'] as const
+
+/** Panduan host memanggil role satu per satu, lalu mencatat siapa yang gugur. */
+export default function NightPanel(props: { view: HostView; busy: boolean; act: Act; showRoles: boolean }) {
+  const { view, busy, act, showRoles } = props
+  const th = useT().werewolf.host
+  const [at, setAt] = useState(0)
+
+  const steps = NIGHT_CALLS.filter((c) => view.roles[c.role])
+    .map((c) => ({ ...c, names: view.players.filter((p) => p.role === c.role && p.alive).map((p) => p.name) }))
+    // Role yang gugurnya sudah diketahui semua orang tidak perlu dipanggil lagi.
+    .filter((s) => s.names.length > 0 || !view.config.reveal)
+  const step = steps[at]
+
+  if (!step) {
+    return (
+      <section className="card">
+        <h2>🌙 {th.nightEnd}</h2>
+        <p>{th.nightEndDesc}</p>
+        <Picker players={view.players} max={3} busy={busy} label={th.morning} onDone={(dead) => act('morning', { dead })} />
+        {steps.length > 0 && (
+          <button className="btn btn-ghost btn-sm" onClick={() => setAt(steps.length - 1)}>
+            <Icon name="arrowLeft" /> {th.prev}
+          </button>
+        )}
+      </section>
+    )
+  }
+
+  return (
+    <section className="card night-step">
+      <div className="card-head">
+        <h2><RoleName id={step.role} /></h2>
+        <span className="badge">{at + 1}/{steps.length}</span>
+      </div>
+      <p className="muted small">{th.readAloud}</p>
+      <p className="night-say"><BiText value={bi(step.say, view.config.target)} show /></p>
+      {showRoles && <p className="tip">{step.names.length ? step.names.join(', ') : th.pretend}</p>}
+      <p className="small">{th.notes[step.role]}</p>
+      {step.role === 'witch' && (
+        <div className="chips">
+          {POTIONS.map((k) => (
+            <button
+              key={k}
+              className={`chip ${view.potions[k] ? 'active' : ''}`}
+              aria-pressed={view.potions[k]}
+              disabled={busy}
+              onClick={() => act('potion', { potion: k })}
+            >
+              {view.potions[k] ? '✅' : '⬜'} {th.potions[k]}
+            </button>
+          ))}
+        </div>
+      )}
+      <div className="controls">
+        {at > 0 && <button className="btn btn-ghost" onClick={() => setAt(at - 1)}><Icon name="arrowLeft" /> {th.prev}</button>}
+        <span className="spacer" />
+        <button className="btn btn-primary btn-lg" onClick={() => setAt(at + 1)}>{th.next} <Icon name="arrowRight" /></button>
+      </div>
+    </section>
+  )
+}

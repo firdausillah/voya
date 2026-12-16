@@ -1,30 +1,47 @@
-import type { CSSProperties } from 'react'
-import { Link } from 'react-router-dom'
+import { useState } from 'react'
+import type { CSSProperties, FormEvent } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
 import { hasAiKey, useSettings } from '../lib/settings'
 import { useT } from '../i18n'
 import type { Dict } from '../i18n'
 import Icon from '../components/Icon'
 
+/** Satu layar untuk semua, atau setiap pemain memakai HP-nya sendiri. */
+type Device = 'shared' | 'phones'
+
 interface GameCard {
   id: keyof Dict['home']['games']
   /** Nama tetap, atau diambil dari kamus kalau namanya diterjemahkan. */
   title: string | ((t: Dict) => string)
+  /** Path gambar, atau emoji selama ilustrasinya belum dibuat. */
   art: string
+  device: Device
   color: string
   path?: string
 }
 
 const GAMES: GameCard[] = [
-  { id: 'islandHopping', title: 'Island Hopping', art: '/brand/game-island-hopping.webp', color: 'var(--ocean)', path: '/game/island-hopping' },
-  { id: 'changeCourse', title: (t) => t.changeCourse.name, art: '/brand/game-change-course.webp', color: 'var(--coral)', path: '/game/change-course' },
-  { id: 'describeIt', title: 'Describe It', art: '/brand/game-describe-it.webp', color: 'var(--sun)' },
-  { id: 'wouldYouRather', title: 'Would You Rather', art: '/brand/game-would-you-rather.webp', color: 'var(--turquoise)' },
-  { id: 'hotSeat', title: 'Hot Seat', art: '/brand/game-hot-seat.webp', color: 'var(--coral)' },
+  { id: 'islandHopping', title: 'Island Hopping', art: '/brand/game-island-hopping.webp', device: 'shared', color: 'var(--ocean)', path: '/game/island-hopping' },
+  { id: 'changeCourse', title: (t) => t.changeCourse.name, art: '/brand/game-change-course.webp', device: 'shared', color: 'var(--coral)', path: '/game/change-course' },
+  { id: 'werewolf', title: 'Werewolf', art: '🐺', device: 'phones', color: 'var(--turquoise)', path: '/game/werewolf' },
+  { id: 'describeIt', title: 'Describe It', art: '/brand/game-describe-it.webp', device: 'shared', color: 'var(--sun)' },
+  { id: 'wouldYouRather', title: 'Would You Rather', art: '/brand/game-would-you-rather.webp', device: 'shared', color: 'var(--turquoise)' },
+  { id: 'hotSeat', title: 'Hot Seat', art: '/brand/game-hot-seat.webp', device: 'shared', color: 'var(--coral)' },
 ]
+
+const FILTERS = ['all', 'shared', 'phones'] as const
 
 export default function Home() {
   const settings = useSettings()
   const t = useT()
+  const navigate = useNavigate()
+  const [filter, setFilter] = useState<(typeof FILTERS)[number]>('all')
+  const [code, setCode] = useState('')
+
+  const join = (e: FormEvent) => {
+    e.preventDefault()
+    if (code.length === 4) navigate(`/game/werewolf?kode=${code}`)
+  }
 
   return (
     <div className="page">
@@ -75,6 +92,23 @@ export default function Home() {
         </div>
       )}
 
+      <form className="join-strip" onSubmit={join}>
+        <strong>{t.home.joinTitle}</strong>
+        <input
+          type="text"
+          inputMode="numeric"
+          autoComplete="off"
+          maxLength={4}
+          placeholder="1234"
+          aria-label={t.home.joinLabel}
+          value={code}
+          onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))}
+        />
+        <button className="btn btn-primary" disabled={code.length !== 4}>
+          {t.home.joinButton} <Icon name="arrowRight" />
+        </button>
+      </form>
+
       <div className="section-head">
         <img className="section-mascot" src="/brand/mascot-cheer.webp" width={898} height={1044} alt="" />
         <div>
@@ -83,13 +117,28 @@ export default function Home() {
         </div>
       </div>
 
+      <div className="chips game-filter">
+        {FILTERS.map((f) => (
+          <button key={f} className={`chip ${filter === f ? 'active' : ''}`} aria-pressed={filter === f} onClick={() => setFilter(f)}>
+            {t.home.filters[f]}
+          </button>
+        ))}
+      </div>
+
       <div className="game-grid">
-        {GAMES.map((g) => {
+        {GAMES.filter((g) => filter === 'all' || g.device === filter).map((g) => {
           const body = (
             <>
               <div className="game-art-wrap">
-                <img className="game-art" src={g.art} alt="" />
+                {g.art.startsWith('/') ? (
+                  <img className="game-art" src={g.art} alt="" />
+                ) : (
+                  <span className="game-emoji" aria-hidden="true">{g.art}</span>
+                )}
               </div>
+              <span className="device-tag">
+                <Icon name={g.device === 'phones' ? 'users' : 'gamepad'} /> {t.home.filters[g.device]}
+              </span>
               <h2>{typeof g.title === 'string' ? g.title : g.title(t)}</h2>
               <p>{t.home.games[g.id]}</p>
             </>

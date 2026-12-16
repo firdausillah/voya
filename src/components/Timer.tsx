@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useT } from '../i18n'
 import Icon from './Icon'
 
-function beep() {
+export function beep() {
   try {
     const ctx = new AudioContext()
     const tones = [880, 660, 880]

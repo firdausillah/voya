@@ -1,6 +1,6 @@
 # VOYA
 
-VOYA: web app berisi permainan untuk kelas speaking. Tampilan tersedia dalam Bahasa Indonesia dan English, dan setiap game bisa melatih bahasa Inggris (untuk penutur Indonesia) atau bahasa Indonesia (BIPA, untuk penutur Inggris). Game yang sudah bisa dimainkan: **Island Hopping** dan **Ganti Haluan** (Change Course).
+VOYA: web app berisi permainan untuk kelas speaking. Tampilan tersedia dalam Bahasa Indonesia dan English, dan setiap game bisa melatih bahasa Inggris (untuk penutur Indonesia) atau bahasa Indonesia (BIPA, untuk penutur Inggris). Game yang sudah bisa dimainkan: **Island Hopping**, **Ganti Haluan** (Change Course), dan **Werewolf** (tiap pemain memakai HP sendiri).
 
 ## Menjalankan di komputer
 
@@ -11,9 +11,11 @@ npm run dev
 
 Buka http://localhost:5173, lalu isi API key di halaman **Pengaturan**. Cara membuat key ada di halaman **Panduan**.
 
+Werewolf di laptop memakai penyimpanan sementara, jadi bisa dicoba tanpa database. Untuk mencobanya dari HP di Wi-Fi yang sama, jalankan `npm run dev -- --host`, lalu buka alamat **Network** yang muncul.
+
 ## Deploy ke Vercel
 
-Aplikasi ini 100% statis (tanpa server), jadi tidak perlu environment variable.
+Semua game berjalan statis di browser, kecuali **Werewolf** yang butuh database kecil (lihat di bawah).
 
 1. Push folder ini ke GitHub.
 2. Di Vercel: **Add New → Project**, pilih repo-nya. Kalau folder ini bukan root repo, isi **Root Directory** dengan nama folder proyek ini.
@@ -22,6 +24,14 @@ Aplikasi ini 100% statis (tanpa server), jadi tidak perlu environment variable.
 Atau lewat CLI: `npx vercel` dari folder ini.
 
 `vercel.json` berisi rewrite ke `index.html` supaya halaman seperti `/pengaturan` tetap terbuka saat di-refresh.
+
+### Database untuk Werewolf (sekali saja, gratis)
+
+1. Di proyek Vercel, buka **Storage** / **Marketplace**, pilih **Upstash → Redis**, paket **Free**.
+2. Hubungkan ke proyek ini. Vercel mengisi `KV_REST_API_URL` dan `KV_REST_API_TOKEN` otomatis (nama `UPSTASH_REDIS_REST_*` juga dikenali). Jangan pakai prefix tambahan.
+3. **Redeploy**.
+
+Tanpa database, Werewolf menampilkan pesan bahwa database belum terhubung; game lain tetap jalan. Ruang terhapus otomatis 6 jam setelah perubahan terakhir.
 
 ## Struktur
 
@@ -36,7 +46,10 @@ src/
   games/
     island-hopping/  game Island Hopping (setup → tema → main → rekap)
     change-course/   game Ganti Haluan (setup → situasi → main dengan bel)
+    werewolf/        game Werewolf: layar host, HP pemain (`Player`), layar kelas (`Display`)
   i18n/           kamus bahasa tampilan: id.tsx (sumber) dan en.tsx (wajib lengkap, dicek TypeScript)
+api/werewolf.js   fungsi Vercel untuk Werewolf
+server/           aturan Werewolf dan penyimpanan ruang (JavaScript biasa, dicek TypeScript)
 public/brand/     aset VOYA (WebP): logo, pose maskot, ilustrasi game, level, tema
 brand-src/        master PNG + skrip: `cut_logos.py` (potong logo dari lembar gaya),
                   `export_assets.py <folder>` (PNG ElevenLabs -> WebP di public/brand)

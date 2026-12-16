@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom'
 import Ext from '../components/Ext'
 import Icon from '../components/Icon'
+import { RoleList } from '../games/werewolf/parts'
+import werewolf from './werewolf.id'
 
 /** Kamus Bahasa Indonesia: sumber kunci untuk semua bahasa tampilan. */
 const id = {
@@ -32,9 +34,14 @@ const id = {
     soon: 'Segera hadir',
     gamesTitle: 'Mau berlayar ke mana hari ini?',
     gamesLead: 'Pilih satu permainan, lalu ajak kelasmu mulai bicara.',
+    filters: { all: 'Semua', shared: 'Satu layar', phones: 'Pakai HP masing-masing' },
+    joinTitle: 'Punya kode permainan?',
+    joinButton: 'Gabung',
+    joinLabel: 'Kode 4 angka',
     games: {
       islandHopping: 'Berlayar dari pulau ke pulau sambil membangun cerita bersama. Tiap pemain menambah satu kalimat dari kata yang muncul.',
       changeCourse: 'Main peran dalam situasi lucu. Begitu bel berbunyi, pemain mengganti ucapan terakhirnya, lalu cerita lanjut.',
+      werewolf: 'Cari werewolf yang menyamar jadi warga. Tiap pemain mendapat peran rahasia di HP, lalu berdiskusi dan menuduh.',
       describeIt: 'Jelaskan sebuah benda tanpa menyebut namanya.',
       wouldYouRather: 'Pilih satu dari dua pilihan, lalu ceritakan alasanmu.',
       hotSeat: 'Satu pemain duduk di kursi panas dan menjawab pertanyaan teman-temannya.',
@@ -318,6 +325,8 @@ const id = {
     },
   },
 
+  werewolf,
+
   guide: {
     title: 'Panduan Moderator',
     body: (
@@ -488,6 +497,42 @@ const id = {
             </li>
             <li>Bel bukan untuk mengoreksi grammar. Catat kesalahannya dan bahas setelah adegan selesai.</li>
           </ol>
+        </section>
+
+        <section className="card guide">
+          <h2>🐺 Cara main Werewolf</h2>
+          <p className="muted">Setiap pemain memakai HP sendiri. Host memandu dari layarnya dan tidak ikut bermain.</p>
+          <ol>
+            <li>
+              Host memilih <strong>Buat ruang</strong>, mengatur permainan, lalu membagikan <strong>kode 4 angka</strong>.
+            </li>
+            <li>Pemain membuka VOYA di HP, lalu memasukkan kode dan nama. Yang tidak punya HP bisa ditambahkan host.</li>
+            <li>
+              Buka <strong>Layar kelas</strong> untuk proyektor. Layar host sendiri rahasia, jadi jangan dicerminkan ke
+              proyektor.
+            </li>
+            <li>
+              Klik <strong>Bagikan peran</strong>. Pemain menahan tombol di HP untuk melihat role-nya.
+            </li>
+            <li>
+              <strong>Malam:</strong> semua tutup mata. Host membacakan panggilan tiap role, pemain menjawab dengan
+              menunjuk, lalu host menandai siapa yang gugur.
+            </li>
+            <li>
+              <strong>Pagi:</strong> cerita lucu dibacakan. Pemain yang gugur jadi <strong>arwah</strong> dan membacakan
+              cerita berikutnya dari HP-nya sendiri.
+            </li>
+            <li>
+              <strong>Siang:</strong> semua berdiskusi, lalu voting angkat tangan. Host menandai siapa yang keluar.
+            </li>
+            <li>Ulangi sampai ada yang menang. Aplikasi memberi tahu host, lalu host mengumumkannya.</li>
+          </ol>
+          <p className="tip">
+            <Icon name="bulb" /> Salah menandai? Klik <strong>Batalkan</strong>. Untuk kelas di atas 15 orang, dua
+            kelompok dengan dua host biasanya lebih seru karena giliran bicara lebih banyak.
+          </p>
+          <h3>Semua role</h3>
+          <RoleList />
         </section>
       </>
     ),
