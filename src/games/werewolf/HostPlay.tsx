@@ -123,15 +123,15 @@ export default function HostPlay({ view, clock, busy, act }: { view: HostView; c
         </div>
         <ul className="host-players">
           {view.players.map((p) => (
-            <li key={p.id} className={p.alive ? '' : 'out'}>
+            <li key={p.id} className={p.alive ? 'in' : 'out'}>
               <span>{p.alive ? '🙂' : '👻'} <strong>{p.name}</strong></span>
               {showRoles && p.role && <span className="muted"><RoleName id={p.role} /></span>}
               <span className="spacer" />
               {!p.phone && p.alive && (
                 <button className="btn btn-sm" onClick={() => setCard(p)}><Icon name="eye" /> {th.card}</button>
               )}
-              <button className="btn btn-sm" disabled={busy} onClick={() => act('mark', { id: p.id })}>
-                {p.alive ? th.markOut : th.markIn}
+              <button className={`btn btn-sm ${p.alive ? 'btn-ghostly' : 'btn-alive'}`} disabled={busy} onClick={() => act('mark', { id: p.id })}>
+                {p.alive ? `👻 ${th.markOut}` : `🙂 ${th.markIn}`}
               </button>
             </li>
           ))}

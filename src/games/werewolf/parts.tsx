@@ -47,7 +47,12 @@ export function RoleSummary({ roles }: { roles: RoleCounts }) {
 export function StoryText({ story, show }: { story: Pick<Story, 'items'>; show: boolean }) {
   return (
     <div className="wolf-story-text">
-      {story.items.map((item) => <p key={item.text}><BiText value={item} show={show} /></p>)}
+      {story.items.map((item) => (
+        <p key={item.text} className={item.fact && `story-fact story-${item.fact}`}>
+          {item.fact && <span aria-hidden="true">{item.fact === 'ghost' ? '👻' : '🎉'} </span>}
+          <BiText value={item} show={show} />
+        </p>
+      ))}
     </div>
   )
 }
@@ -85,7 +90,7 @@ export function PlayerChips({ players }: { players: PublicPlayer[] }) {
   return (
     <ul className="player-chips">
       {players.map((p) => (
-        <li key={p.name} className={p.alive ? '' : 'out'}>
+        <li key={p.name} className={p.alive ? 'in' : 'out'}>
           <span>{p.alive ? '🙂' : '👻'} {p.name}</span>
           {p.role && <small><RoleName id={p.role} /></small>}
         </li>

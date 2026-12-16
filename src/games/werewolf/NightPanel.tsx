@@ -9,7 +9,7 @@ import type { HostView } from './types'
 
 const POTIONS = ['heal', 'poison'] as const
 
-/** Panduan host memanggil role satu per satu, lalu mencatat siapa yang gugur. */
+/** Panduan host memanggil role satu per satu, lalu mencatat siapa yang jadi arwah. */
 export default function NightPanel(props: { view: HostView; busy: boolean; act: Act; showRoles: boolean }) {
   const { view, busy, act, showRoles } = props
   const th = useT().werewolf.host
@@ -17,7 +17,7 @@ export default function NightPanel(props: { view: HostView; busy: boolean; act: 
 
   const steps = NIGHT_CALLS.filter((c) => view.roles[c.role])
     .map((c) => ({ ...c, names: view.players.filter((p) => p.role === c.role && p.alive).map((p) => p.name) }))
-    // Role yang gugurnya sudah diketahui semua orang tidak perlu dipanggil lagi.
+    // Role yang arwahnya sudah diketahui semua orang tidak perlu dipanggil lagi.
     .filter((s) => s.names.length > 0 || !view.config.reveal)
   const step = steps[at]
 

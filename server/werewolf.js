@@ -126,7 +126,28 @@ function take(room, pool, name = '') {
   return { text: fill(item.text), translation: fill(item.translation) }
 }
 
-/** Arwah bergiliran membaca; korban yang baru saja gugur hanya dipilih kalau belum ada arwah lain. @param {Room} room @param {string} kind @param {Bi[]} items */
+/**
+ * Kalimat penegas yang mendahului cerita lucu, supaya semua tahu pasti apa yang terjadi.
+ * Ditulis di sini, bukan oleh AI. Urutan: [English, Indonesia].
+ * @type {Record<'death' | 'vote' | 'shot' | 'calm' | 'noVote', [string, string]>}
+ */
+const FACTS = {
+  death: ['We lost {name} last night. {name} is a ghost now.', 'Kita kehilangan {name} tadi malam. {name} sekarang jadi arwah.'],
+  vote: ['The village sent {name} away. {name} is a ghost now.', 'Warga mengeluarkan {name} dari desa. {name} sekarang jadi arwah.'],
+  shot: ['The Hunter took {name} along. {name} is a ghost now too.', 'Hunter mengajak {name} ikut pergi. {name} sekarang jadi arwah juga.'],
+  calm: ['Everyone is safe!', 'Semua orang selamat!'],
+  noVote: ['Nobody left the village today.', 'Tidak ada yang keluar dari desa hari ini.'],
+}
+
+/** @param {Room} room @param {keyof typeof FACTS} kind */
+function fact(room, kind, name = '') {
+  const [en, id] = FACTS[kind].map((s) => s.replaceAll('{name}', name))
+  /** @type {'safe' | 'ghost'} */
+  const mark = name ? 'ghost' : 'safe'
+  return room.config.target === 'id' ? { text: id, translation: en, fact: mark } : { text: en, translation: id, fact: mark }
+}
+
+/** Arwah bergiliran membaca; arwah baru hanya dipilih kalau belum ada arwah lain. @param {Room} room @param {string} kind @param {Bi[]} items */
 function tell(room, kind, items) {
   const ghosts = room.players.filter((p) => !p.alive && p.phone)
   const older = ghosts.filter((p) => !p.fresh)
@@ -204,8 +225,8 @@ const HOST_ACTIONS = {
     remember(room)
     room.time = 'dawn'
     const dead = ids.map((id) => kill(room, id, 'night'))
-    if (dead.length) tell(room, 'death', dead.map((p) => take(room, 'deaths', p.name)))
-    else tell(room, 'calm', [take(room, 'calm')])
+    if (dead.length) tell(room, 'death', dead.flatMap((p) => [fact(room, 'death', p.name), take(room, 'deaths', p.name)]))
+    else tell(room, 'calm', [fact(room, 'calm'), take(room, 'calm')])
   },
   day(room, body) {
     need(room, 'dawn')
@@ -226,14 +247,20 @@ const HOST_ACTIONS = {
     settle(room)
     room.time = 'dusk'
     room.timerEndsAt = 0
-    if (body.id) tell(room, 'vote', [take(room, 'votes', kill(room, body.id, 'vote').name)])
-    else tell(room, 'noVote', [take(room, 'noVote')])
+    if (body.id) {
+      const { name } = kill(room, body.id, 'vote')
+      tell(room, 'vote', [fact(room, 'vote', name), take(room, 'votes', name)])
+    } else tell(room, 'noVote', [fact(room, 'noVote'), take(room, 'noVote')])
   },
   shot(room, body) {
     if (room.phase !== 'play' || !room.pendingHunter) throw new ApiError('outdated', 409)
     remember(room)
     room.pendingHunter = null
-    if (body.id) kill(room, body.id, 'shot')
+    if (body.id) {
+      const line = fact(room, 'shot', kill(room, body.id, 'shot').name)
+      if (room.story) room.story.items.push(line)
+      else tell(room, 'death', [line])
+    }
   },
   mark(room, body) {
     if (room.phase !== 'play') throw new ApiError('outdated', 409)

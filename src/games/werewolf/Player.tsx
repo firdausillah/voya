@@ -153,7 +153,7 @@ function SecretCard({ view, role }: { view: PlayerView; role: RoleId }) {
   )
 }
 
-/** Pemain yang gugur jadi arwah: membacakan cerita langsung dari HP-nya. */
+/** Arwah membacakan cerita langsung dari HP-nya. */
 function Ghost({ view, role }: { view: PlayerView; role: RoleId }) {
   const t = useT()
   const tp = t.werewolf.player

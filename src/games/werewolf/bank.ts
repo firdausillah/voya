@@ -53,8 +53,8 @@ const DEATHS: Pair[] = [
     '{name} mendengar suara tadi malam dan berkata, "Halo, mau teh?" Itu sebuah kesalahan.',
   ],
   [
-    '{name} is now a ghost. The good news: no more homework. The bad news: no more fried rice.',
-    '{name} sekarang jadi arwah. Kabar baiknya: tidak ada PR lagi. Kabar buruknya: tidak ada nasi goreng lagi.',
+    'The good news for {name}: no more homework. The bad news: no more fried rice.',
+    'Kabar baik untuk {name}: tidak ada PR lagi. Kabar buruknya: tidak ada nasi goreng lagi.',
   ],
   [
     'The werewolves visited {name} last night. They did not bring a gift. They did not even knock.',
@@ -76,20 +76,20 @@ const DEATHS: Pair[] = [
 
 const CALM: Pair[] = [
   [
-    'Good morning! Nobody died. The werewolves only found an old sock, and they are very angry.',
-    'Selamat pagi! Tidak ada yang gugur. Para werewolf hanya menemukan kaus kaki tua, dan mereka marah sekali.',
+    'The werewolves only found an old sock, and they are very angry.',
+    'Para werewolf hanya menemukan kaus kaki tua, dan mereka marah sekali.',
   ],
   [
-    'Everybody is alive! One chicken is missing, but the chicken says it is fine.',
-    'Semua orang selamat! Seekor ayam hilang, tetapi ayam itu bilang dia baik-baik saja.',
+    'One chicken is missing, but the chicken says it is fine.',
+    'Seekor ayam hilang, tetapi ayam itu bilang dia baik-baik saja.',
   ],
   [
     'What a peaceful night! The werewolves went home hungry and ate instant noodles.',
     'Malam yang damai! Para werewolf pulang dalam keadaan lapar dan makan mi instan.',
   ],
   [
-    'Nobody died last night. Please count your fingers, just to be sure.',
-    'Tidak ada yang gugur tadi malam. Tolong hitung jarimu, untuk memastikan.',
+    'Good morning! Please count your fingers, just to be sure.',
+    'Selamat pagi! Tolong hitung jarimu, untuk memastikan.',
   ],
 ]
 
@@ -114,8 +114,8 @@ const VOTES: Pair[] = [
 
 const NO_VOTE: Pair[] = [
   [
-    'Nobody leaves today. The village talked for hours and decided only one thing: lunch.',
-    'Tidak ada yang pergi hari ini. Warga berdiskusi berjam-jam dan hanya memutuskan satu hal: makan siang.',
+    'The village talked for hours and decided only one thing: lunch.',
+    'Warga berdiskusi berjam-jam dan hanya memutuskan satu hal: makan siang.',
   ],
   [
     'The village cannot decide. The werewolves are very happy and say thank you.',

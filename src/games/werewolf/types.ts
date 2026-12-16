@@ -20,9 +20,12 @@ export interface Content {
   lines: Record<RoleId, Bi[]>
 }
 
+/** `fact` = kalimat penegas dari server: ada yang jadi arwah, atau semua selamat. */
+export type StoryItem = Bi & { fact?: 'ghost' | 'safe' }
+
 export interface Story {
   kind: 'opening' | 'night' | 'death' | 'calm' | 'vote' | 'noVote' | 'ending'
-  items: Bi[]
+  items: StoryItem[]
 }
 
 export interface PublicPlayer {
@@ -48,7 +51,7 @@ export interface PublicView {
 
 export interface PlayerView extends PublicView {
   me: { name: string; role: RoleId | null; alive: boolean; mates: string[]; lines: Bi[] }
-  /** Hanya untuk pemain yang sudah gugur. */
+  /** Hanya untuk pemain yang sudah jadi arwah. */
   story: Story | null
   /** Giliran pemain ini membacakan cerita. */
   reading: boolean
@@ -80,7 +83,7 @@ export interface WolfConfig {
   level: Level
   players: number
   set: RoleSet
-  /** Role pemain yang gugur langsung dibuka. */
+  /** Role arwah langsung dibuka. */
   reveal: boolean
   timerOn: boolean
   timerMinutes: number

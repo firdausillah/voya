@@ -92,7 +92,7 @@ Learner level: ${LEVEL_GUIDE[target][level]}
 
 Style:
 - Playful and absurd, like a cartoon: deadpan jokes, silly objects, hungry werewolves with bad manners. The last sentence is the punchline.
-- Never scary: no blood, no bodies, no weapons, no pain. A character who is "out" simply becomes a cheerful ghost.
+- Never scary: no blood, no bodies, no weapons, no pain. Never write "die", "dead" or "kill", or their translations. A player who is out simply becomes a cheerful ghost.
 - Never mock a person's looks, gender, religion, ethnicity or family. No romance, politics or alcohol.
 - Every story is 2-3 short sentences and every joke is different. All stories share the same setting.
 - NEVER hint who is a werewolf or what role anyone has. The stories are chosen at random.
@@ -103,10 +103,11 @@ Every "text" is in ${lang} at the learner level. Every "translation" is natural 
 Write:
 - opening: welcomes everyone to the setting and says that something funny and suspicious happened
 - nights: 6 stories that tell everyone it is night and to close their eyes
-- deaths: 8 morning stories: the werewolves visited ${NAME} last night, and ${NAME} is out
-- calm: 4 morning stories: nobody is out, the werewolves failed
+- deaths: 8 morning stories: the werewolves visited ${NAME} last night, and ${NAME} is a ghost now
+- calm: 4 morning stories: everyone is safe, the werewolves failed
 - votes: 6 stories: the group voted and ${NAME} must leave
 - noVote: 3 stories: the group could not decide, so nobody leaves
+- The app always reads one plain sentence before each of your deaths, calm, votes and noVote stories, such as "We lost ${NAME} last night. ${NAME} is a ghost now." or "Everyone is safe!". Do not repeat that news; go straight to the joke, and make sure it fits the news.
 - endings: one for each winner: village (all werewolves are gone), wolves (the werewolves win), jester (the Jester wanted to be voted out, and it worked)
 - lines: for each role, 5 short things the player can SAY in the daytime discussion (max 12 words, no names). Roles are secret, so no line may reveal the speaker's role. villager: asks questions and accuses. werewolf: pretends to be innocent with funny excuses. seer: hints without saying how they know. guardian: defends others. hunter: sounds brave. witch: sounds mysterious. jester: acts suspicious on purpose, in a funny way.`
 

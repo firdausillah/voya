@@ -24,6 +24,9 @@
   --red: #c2410c;
   --red-soft: #fde8e1;
   --green: #0e9f6e;
+  --ghost: #6d4bb0;
+  --ghost-soft: #eee8fa;
+  --ghost-line: #cdbdec;
   --radius-sm: 10px;
   --radius-md: 16px;
   --radius: 24px;
@@ -2419,10 +2422,41 @@ body.in-game .footer {
   font-size: 0.95rem;
 }
 
+.player-chips .in,
+.host-players .in {
+  background: #e9f8f1;
+  border-color: #a9dfc8;
+}
+
 .player-chips .out,
 .host-players .out {
-  background: #eef2f4;
-  color: var(--ink-soft);
+  background: var(--ghost-soft);
+  border-color: var(--ghost-line);
+  color: var(--ghost);
+}
+
+.btn-ghostly {
+  --btn-bg: #fff;
+  --btn-fg: var(--ghost);
+  --btn-border: var(--ghost-line);
+}
+
+.btn-alive {
+  --btn-bg: #fff;
+  --btn-fg: #0a7450;
+  --btn-border: #a9dfc8;
+}
+
+.wolf-story-text .story-fact {
+  padding: 0.6rem 0.9rem;
+  border-radius: 14px;
+  background: var(--ghost-soft);
+  color: var(--ghost);
+}
+
+.wolf-story-text .story-safe {
+  background: #e9f8f1;
+  color: #0a7450;
 }
 
 .player-chips .out > span,

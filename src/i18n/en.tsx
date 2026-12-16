@@ -514,11 +514,10 @@ const en: Dict = {
             </li>
             <li>
               <strong>Night:</strong> everyone closes their eyes. The host calls each role, players answer by pointing,
-              then the host marks who is out.
+              then the host marks who becomes a ghost.
             </li>
             <li>
-              <strong>Morning:</strong> a funny story is read aloud. Players who are out become <strong>ghosts</strong>{' '}
-              and read the next stories from their own phones.
+              <strong>Morning:</strong> a funny story is read aloud. Players who become <strong>ghosts</strong> read the next stories from their own phones.
             </li>
             <li>
               <strong>Day:</strong> everyone discusses, then votes by raising hands. The host marks who leaves.

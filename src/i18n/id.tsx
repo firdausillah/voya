@@ -516,10 +516,10 @@ const id = {
             </li>
             <li>
               <strong>Malam:</strong> semua tutup mata. Host membacakan panggilan tiap role, pemain menjawab dengan
-              menunjuk, lalu host menandai siapa yang gugur.
+              menunjuk, lalu host menandai siapa yang jadi arwah.
             </li>
             <li>
-              <strong>Pagi:</strong> cerita lucu dibacakan. Pemain yang gugur jadi <strong>arwah</strong> dan membacakan
+              <strong>Pagi:</strong> cerita lucu dibacakan. Pemain yang jadi <strong>arwah</strong> membacakan
               cerita berikutnya dari HP-nya sendiri.
             </li>
             <li>
