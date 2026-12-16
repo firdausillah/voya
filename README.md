@@ -11,7 +11,7 @@ npm run dev
 
 Buka http://localhost:5173, lalu isi API key di halaman **Pengaturan**. Cara membuat key ada di halaman **Panduan**.
 
-Werewolf di laptop memakai penyimpanan sementara, jadi bisa dicoba tanpa database. Untuk mencobanya dari HP di Wi-Fi yang sama, jalankan `npm run dev -- --host`, lalu buka alamat **Network** yang muncul.
+Werewolf di laptop memakai penyimpanan sementara, jadi bisa dicoba tanpa database. Untuk mencobanya dari HP di Wi-Fi yang sama, jalankan `npx vite --host`, lalu buka alamat **Network** yang muncul.
 
 ## Deploy ke Vercel
 
