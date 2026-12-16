@@ -16,11 +16,12 @@ export default function NightPanel(props: { view: HostView; busy: boolean; act: 
   const th = tw.host
   const [at, setAt] = useState(0)
 
-  // Role yang sudah jadi arwah tetap dipanggil; kalau dilewati, semua orang tahu role itu sudah tidak ada.
   // Korban yang baru ditandai malam ini masih bangun kalau dipanggil.
   const marked = view.players.filter((p) => !p.alive && p.cause === 'night' && p.diedRound === view.round)
   const steps = NIGHT_CALLS.filter((c) => view.roles[c.role])
     .map((c) => ({ ...c, names: view.players.filter((p) => p.role === c.role && (p.alive || marked.includes(p))).map((p) => p.name) }))
+    // Role arwah dibuka ke semua orang: tidak perlu dipanggil lagi. Kalau dirahasiakan, tetap dipanggil dengan tanda untuk host.
+    .filter((s) => s.names.length > 0 || !view.config.reveal)
   const step = steps[at]
   const gone = step?.names.length === 0
 
