@@ -528,7 +528,8 @@ const id = {
             <li>Ulangi sampai ada yang menang. Aplikasi memberi tahu host, lalu host mengumumkannya.</li>
           </ol>
           <p className="tip">
-            <Icon name="bulb" /> Salah menandai? Klik <strong>Batalkan</strong>. Untuk kelas di atas 15 orang, dua
+            <Icon name="bulb" /> Ceritanya kurang jelas terdengar? Pemain bisa menekan <strong>Lihat teksnya</strong> di HP
+            masing-masing. Salah menandai? Klik <strong>Batalkan</strong>. Untuk kelas di atas 15 orang, dua
             kelompok dengan dua host biasanya lebih seru karena giliran bicara lebih banyak.
           </p>
           <h3>Semua role</h3>

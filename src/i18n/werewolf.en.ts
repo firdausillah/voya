@@ -188,6 +188,8 @@ const werewolfEn: typeof werewolfId = {
       day: 'Time to talk! Find out who the werewolf is.',
       dusk: 'The vote is over. Listen to the story.',
     },
+    subtitles: 'Missed something? See the text',
+    hideSubtitles: 'Hide text',
     ghost: 'You are a ghost now',
     yourTurn: 'Your turn to read! Read it aloud, as dramatically as you can.',
     otherReads: (name) => `${name} is reading this story.`,

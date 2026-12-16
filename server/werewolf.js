@@ -16,7 +16,7 @@ import { randomBytes, randomInt } from 'node:crypto'
  * @typedef {{ rev: number, code: string, hostKey: string,
  *   config: { target: 'en' | 'id', level: string, max: number, reveal: boolean },
  *   content: Content, phase: 'lobby' | 'play' | 'over', time: 'cards' | 'night' | 'dawn' | 'day' | 'dusk',
- *   round: number, games?: number, players: Player[], roles: Partial<Record<Role, number>>, story: Story | null,
+ *   round: number, games?: number, players: Player[], roles: Partial<Record<Role, number>>, story: Story | null, news?: Story | null,
  *   used: Record<string, number>, reads: number, timerEndsAt: number, pendingHunter: string | null,
  *   potions: { heal: boolean, poison: boolean }, winner: Winner | null, history: string[] }} Room
  */
@@ -250,6 +250,8 @@ const HOST_ACTIONS = {
     remember(room)
     settle(room)
     room.time = 'day'
+    // Kabar pagi tetap bisa dibaca pemain selama diskusi.
+    room.news = room.story
     room.story = null
     room.timerEndsAt = endsAt(body.seconds)
   },
@@ -351,6 +353,7 @@ const freshGame = () => ({
   round: 0,
   roles: {},
   story: null,
+  news: null,
   reads: 0,
   timerEndsAt: 0,
   pendingHunter: null,
@@ -392,10 +395,18 @@ function publicView(room) {
   }
 }
 
+/** Teks bantuan untuk pemain yang masih bermain. Malam hari kosong, supaya tidak ada alasan membuka mata. @param {Room} room @returns {Story | null} */
+function subtitles(room) {
+  if (room.phase !== 'play' || room.time === 'night') return null
+  if (room.time !== 'day' || !room.news) return room.story
+  return { ...room.news, items: [...room.news.items, ...(room.story?.items ?? [])] }
+}
+
 /** @param {Room} room @param {Player} me */
 function playerView(room, me) {
   // Korban malam ini baru tahu saat pagi; dia masih bisa dipanggil malam ini.
   const ghost = !me.alive && !(me.fresh && room.time === 'night')
+  const story = ghost ? room.story : subtitles(room)
   return {
     ...publicView(room),
     me: {
@@ -406,7 +417,7 @@ function playerView(room, me) {
         me.role === 'werewolf' ? room.players.filter((p) => p.role === 'werewolf' && p !== me).map((p) => p.name) : [],
       lines: me.role ? room.content.lines[me.role] : [],
     },
-    story: ghost && room.story ? { kind: room.story.kind, items: room.story.items } : null,
+    story: story && { kind: story.kind, items: story.items },
     reading: ghost && room.story?.reader === me.id,
     reader: ghost ? (room.players.find((p) => p.id === room.story?.reader)?.name ?? null) : null,
   }

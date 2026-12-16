@@ -52,7 +52,7 @@ export interface PublicView {
 
 export interface PlayerView extends PublicView {
   me: { name: string; role: RoleId | null; alive: boolean; mates: string[]; lines: Bi[] }
-  /** Hanya untuk pemain yang sudah jadi arwah. */
+  /** Arwah: cerita yang sedang dibacakan. Pemain lain: teks bantuan, selalu kosong saat malam. */
   story: Story | null
   /** Giliran pemain ini membacakan cerita. */
   reading: boolean

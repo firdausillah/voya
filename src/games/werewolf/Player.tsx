@@ -9,7 +9,7 @@ import { callServer, playerSession, useRoom } from './api'
 import type { PlayerSession } from './api'
 import { ErrorNotice, PlayerChips, RoleCard, RoleList, RoleName, RoomTimer, StoryText, WinnerBanner } from './parts'
 import { roleArt } from './roles'
-import type { PlayerView, RoleId } from './types'
+import type { PlayerView, RoleId, Story } from './types'
 
 const LINES_SHOWN = 3
 
@@ -72,6 +72,7 @@ function Phone({ session }: { session: PlayerSession }) {
             <>
               <p className="phone-guide">{tp.guide[view.time]}</p>
               <SecretCard view={view} role={me.role} />
+              {view.story && <Subtitles key={`${view.round}-${view.story.kind}`} story={view.story} />}
             </>
           ) : (
             <Ghost view={view} role={me.role} />
@@ -157,6 +158,28 @@ function SecretCard({ view, role }: { view: PlayerView; role: RoleId }) {
         </div>
       )}
     </>
+  )
+}
+
+/** Teks cerita untuk yang kurang jelas mendengar. Tertutup dulu supaya tetap latihan mendengarkan. */
+function Subtitles({ story }: { story: Story }) {
+  const t = useT()
+  const tp = t.werewolf.player
+  const [open, setOpen] = useState(false)
+  const [show, setShow] = useState(false)
+  if (!open) {
+    return <button className="btn" onClick={() => setOpen(true)}><Icon name="scroll" /> {tp.subtitles}</button>
+  }
+  return (
+    <section className="card subtitles">
+      <StoryText story={story} show={show} />
+      <div className="wolf-tools">
+        <button className="btn btn-sm" onClick={() => setShow((s) => !s)}>
+          <Icon name={show ? 'eyeOff' : 'eye'} /> {show ? t.island.context.hideTranslation : t.island.context.showTranslation}
+        </button>
+        <button className="btn btn-ghost btn-sm" onClick={() => setOpen(false)}><Icon name="x" /> {tp.hideSubtitles}</button>
+      </div>
+    </section>
   )
 }
 

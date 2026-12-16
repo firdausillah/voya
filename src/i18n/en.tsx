@@ -525,7 +525,8 @@ const en: Dict = {
             <li>Repeat until someone wins. The app tells the host, and the host announces it.</li>
           </ol>
           <p className="tip">
-            <Icon name="bulb" /> Marked the wrong person? Click <strong>Undo</strong>. With more than 15 people, two
+            <Icon name="bulb" /> Hard to hear the story? Players can tap <strong>See the text</strong> on their own phones.
+            Marked the wrong person? Click <strong>Undo</strong>. With more than 15 people, two
             groups with two hosts are often more fun because everyone speaks more.
           </p>
           <h3>All roles</h3>

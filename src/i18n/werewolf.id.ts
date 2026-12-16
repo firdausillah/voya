@@ -187,6 +187,8 @@ const werewolfId = {
       day: 'Waktunya bicara! Cari tahu siapa werewolf-nya.',
       dusk: 'Voting selesai. Dengarkan ceritanya.',
     },
+    subtitles: 'Kurang jelas? Lihat teksnya',
+    hideSubtitles: 'Tutup teks',
     ghost: 'Kamu sekarang arwah',
     yourTurn: 'Giliranmu membacakan! Baca keras-keras dengan gaya paling dramatis.',
     otherReads: (name: string) => `${name} sedang membacakan cerita ini.`,
