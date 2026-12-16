@@ -31,6 +31,8 @@ Atau lewat CLI: `npx vercel` dari folder ini.
 2. Hubungkan ke proyek ini. Vercel mengisi `KV_REST_API_URL` dan `KV_REST_API_TOKEN` otomatis (nama `UPSTASH_REDIS_REST_*` juga dikenali). Jangan pakai prefix tambahan.
 3. **Redeploy**.
 
+Pilih region database **Singapore**, sama dengan fungsi servernya (`regions: ["sin1"]` di `vercel.json`), supaya responsnya cepat.
+
 Tanpa database, Werewolf menampilkan pesan bahwa database belum terhubung; game lain tetap jalan. Ruang terhapus otomatis 6 jam setelah perubahan terakhir.
 
 ## Struktur
