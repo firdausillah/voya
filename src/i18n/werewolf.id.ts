@@ -121,7 +121,8 @@ const werewolfId = {
     cardsDesc: 'Pemain menahan tombol di HP untuk melihat role. Untuk pemain tanpa HP, klik "Kartu" di daftar bawah.',
     startNight: (n: number) => `Mulai malam ${n}`,
     readAloud: 'Bacakan pelan-pelan, beri waktu di setiap kalimat:',
-    pretend: 'Role ini sudah jadi arwah. Tetap bacakan supaya tidak ketahuan.',
+    gone: (role: string) => `${role} sudah jadi arwah, jadi tidak perlu bangun`,
+    pretend: 'Hanya kamu yang melihat tanda ini. Tetap bacakan kalimat di atas dan beri jeda seperti biasa, supaya pemain lain tidak sadar.',
     notes: {
       werewolf: 'Ingat siapa yang mereka tunjuk.',
       villager: '',

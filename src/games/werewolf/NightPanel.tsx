@@ -12,14 +12,15 @@ const POTIONS = ['heal', 'poison'] as const
 /** Panduan host memanggil role satu per satu, lalu mencatat siapa yang jadi arwah. */
 export default function NightPanel(props: { view: HostView; busy: boolean; act: Act; showRoles: boolean }) {
   const { view, busy, act, showRoles } = props
-  const th = useT().werewolf.host
+  const tw = useT().werewolf
+  const th = tw.host
   const [at, setAt] = useState(0)
 
+  // Role yang sudah jadi arwah tetap dipanggil; kalau dilewati, semua orang tahu role itu sudah tidak ada.
   const steps = NIGHT_CALLS.filter((c) => view.roles[c.role])
     .map((c) => ({ ...c, names: view.players.filter((p) => p.role === c.role && p.alive).map((p) => p.name) }))
-    // Role yang arwahnya sudah diketahui semua orang tidak perlu dipanggil lagi.
-    .filter((s) => s.names.length > 0 || !view.config.reveal)
   const step = steps[at]
+  const gone = step?.names.length === 0
 
   if (!step) {
     return (
@@ -44,9 +45,15 @@ export default function NightPanel(props: { view: HostView; busy: boolean; act: 
       </div>
       <p className="muted small">{th.readAloud}</p>
       <p className="night-say"><BiText value={bi(step.say, view.config.target)} show /></p>
-      {showRoles && <p className="tip">{step.names.length ? step.names.join(', ') : th.pretend}</p>}
-      <p className="small">{th.notes[step.role]}</p>
-      {step.role === 'witch' && (
+      {gone ? (
+        <div className="night-gone"><strong>👻 {th.gone(tw.roles[step.role].name)}</strong><p>{th.pretend}</p></div>
+      ) : (
+        <>
+          {showRoles && <p className="tip">{step.names.join(', ')}</p>}
+          <p className="small">{th.notes[step.role]}</p>
+        </>
+      )}
+      {step.role === 'witch' && !gone && (
         <div className="chips">
           {POTIONS.map((k) => (
             <button

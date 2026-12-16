@@ -122,7 +122,8 @@ const werewolfEn: typeof werewolfId = {
     cardsDesc: 'Players hold the button on their phone to see their role. For players without a phone, click "Card" in the list below.',
     startNight: (n) => `Start night ${n}`,
     readAloud: 'Read slowly and pause after each sentence:',
-    pretend: 'This role is already a ghost. Read it anyway so nobody notices.',
+    gone: (role) => `The ${role} is a ghost and does not need to wake up`,
+    pretend: 'Only you can see this note. Still read the lines above and pause as usual, so the other players do not notice.',
     notes: {
       werewolf: 'Remember who they point at.',
       villager: '',

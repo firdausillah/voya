@@ -2840,3 +2840,16 @@ body.in-game .footer {
 .wolf-host .wolf-tools + h3 {
   margin-top: 1.2rem;
 }
+
+.night-gone {
+  margin-bottom: 1rem;
+  padding: 0.7rem 1rem;
+  border: 2px dashed var(--ghost-line);
+  border-radius: 14px;
+  background: var(--ghost-soft);
+  color: var(--ghost);
+}
+
+.night-gone p {
+  margin: 0.2rem 0 0;
+}
