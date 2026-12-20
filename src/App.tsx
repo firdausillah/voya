@@ -3,18 +3,29 @@ import Home from './pages/Home'
 import SettingsPage from './pages/SettingsPage'
 import Guide from './pages/Guide'
 import NotFound from './pages/NotFound'
-import IslandHopping from './games/island-hopping/IslandHopping'
-import ChangeCourse from './games/change-course/ChangeCourse'
-import Dermaga from './games/dermaga/Dermaga'
-import Werewolf from './games/werewolf/Werewolf'
-import WerewolfHost from './games/werewolf/Host'
-import WerewolfPlayer from './games/werewolf/Player'
-import WerewolfDisplay from './games/werewolf/Display'
+import { lazy, Suspense } from 'react'
 import { hasAiKey, useSettings } from './lib/settings'
 import { useT } from './i18n'
 import Icon from './components/Icon'
 import Logo from './components/Logo'
 import LangToggle from './components/LangToggle'
+
+// Each game is its own file, downloaded only when that game is opened.
+const IslandHopping = lazy(() => import('./games/island-hopping/IslandHopping'))
+const ChangeCourse = lazy(() => import('./games/change-course/ChangeCourse'))
+const Dermaga = lazy(() => import('./games/dermaga/Dermaga'))
+const Werewolf = lazy(() => import('./games/werewolf/Werewolf'))
+const WerewolfHost = lazy(() => import('./games/werewolf/Host'))
+const WerewolfPlayer = lazy(() => import('./games/werewolf/Player'))
+const WerewolfDisplay = lazy(() => import('./games/werewolf/Display'))
+
+function PageLoading() {
+  return (
+    <div className="page center-page">
+      <div className="spinner" />
+    </div>
+  )
+}
 
 export default function App() {
   const settings = useSettings()
@@ -43,20 +54,22 @@ export default function App() {
       </header>
 
       <main className="main">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/pengaturan" element={<SettingsPage />} />
-          <Route path="/panduan" element={<Guide />} />
-          <Route path="/game/island-hopping" element={<IslandHopping />} />
-          <Route path="/game/change-course" element={<ChangeCourse />} />
-          <Route path="/game/dermaga" element={<Dermaga />} />
-          <Route path="/game/werewolf" element={<Werewolf />} />
-          <Route path="/game/werewolf/host" element={<WerewolfHost />} />
-          <Route path="/game/werewolf/main" element={<WerewolfPlayer />} />
-          <Route path="/game/werewolf/layar" element={<WerewolfDisplay />} />
-          <Route path="/game/chain-story" element={<Navigate to="/game/island-hopping" replace />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+        <Suspense fallback={<PageLoading />}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/pengaturan" element={<SettingsPage />} />
+            <Route path="/panduan" element={<Guide />} />
+            <Route path="/game/island-hopping" element={<IslandHopping />} />
+            <Route path="/game/change-course" element={<ChangeCourse />} />
+            <Route path="/game/dermaga" element={<Dermaga />} />
+            <Route path="/game/werewolf" element={<Werewolf />} />
+            <Route path="/game/werewolf/host" element={<WerewolfHost />} />
+            <Route path="/game/werewolf/main" element={<WerewolfPlayer />} />
+            <Route path="/game/werewolf/layar" element={<WerewolfDisplay />} />
+            <Route path="/game/chain-story" element={<Navigate to="/game/island-hopping" replace />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
       </main>
 
       <footer className="footer">
