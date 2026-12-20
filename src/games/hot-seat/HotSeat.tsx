@@ -103,10 +103,10 @@ export default function HotSeat() {
     }
   }
 
-  /** Tanpa AI. `withField` memakai bidang yang diketik moderator kalau ada. */
-  const startOffline = (withField: boolean) => {
+  /** Tanpa AI: hanya kartu siap pakai. Bidang sendiri butuh AI. */
+  const startOffline = () => {
     ++session.current
-    begin([], withField ? field.trim() : '')
+    begin([], '')
   }
 
   const toSetup = () => {

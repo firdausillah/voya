@@ -400,7 +400,7 @@ const GENERAL_QUESTIONS: Pair[] = [
 ]
 
 /**
- * Kartu dari bidang yang diketik moderator, dipakai saat tidak ada AI.
+ * Kartu cadangan untuk bidang yang diketik moderator, dipakai saat kartu AI untuk bidang itu habis.
  * Bidangnya tidak diterjemahkan, jadi muncul apa adanya di kedua bahasa.
  */
 export function customCard(field: string, target: TargetLang): ExpertCard {

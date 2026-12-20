@@ -18,7 +18,7 @@ const dermagaId = {
     topic: 'Topik dari AI',
     topicDesc: 'Ketik topik kalau mau, atau kosongkan untuk topik sehari-hari.',
     placeholder: { en: 'Contoh: Food and cooking', id: 'Contoh: Makanan dan memasak' },
-    needAi: 'Tanpa API key, Dermaga memakai pertanyaan siap pakai.',
+    needAi: 'Topik dari AI butuh API key. Tanpa API key, Dermaga memakai pertanyaan siap pakai.',
     retell: 'Cerita ulang di akhir',
     retellOn: 'Pakai cerita ulang',
     retellOff: 'Tanpa cerita ulang',

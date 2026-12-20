@@ -2905,6 +2905,11 @@ body.in-game .footer {
   width: 100%;
 }
 
+.dock-topic:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
 .dock-timer {
   position: relative;
   overflow: hidden;

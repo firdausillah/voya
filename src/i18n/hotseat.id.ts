@@ -16,8 +16,7 @@ const hotSeatId = {
     minutes: (n: number) => `${n} menit`,
     field: 'Bidang sendiri',
     fieldDesc: 'Ketik bidang kalau mau, misalnya sesuai materi kelas. Kosongkan supaya AI memilih bidang sesuai level.',
-    fieldNoAi:
-      'Ketik bidang kalau mau. Tanpa API key, kartunya hanya berisi gelar dan pertanyaan umum. Kosongkan untuk memakai kartu siap pakai.',
+    fieldNoAi: 'Bidang sendiri butuh API key. Tanpa API key, Hot Seat memakai kartu siap pakai.',
     placeholder: { en: 'Contoh: Recycling', id: 'Contoh: Sampah plastik' },
     memory: 'Ingatan kartu',
     memoryCount: (n: number) => `${n} kartu sudah pernah keluar di browser ini, jadi tidak dimunculkan dulu.`,

@@ -15,7 +15,7 @@ export default function SetupStep(props: {
   onChange: (c: SeatConfig) => void
   onField: (field: string) => void
   onStartAi: () => void
-  onStartOffline: (withField: boolean) => void
+  onStartOffline: () => void
 }) {
   const { config, onChange } = props
   const set = (patch: Partial<SeatConfig>) => onChange({ ...config, ...patch })
@@ -25,7 +25,7 @@ export default function SetupStep(props: {
   const aiReady = hasAiKey(useSettings())
   const [seen, setSeen] = useState(() => cardMemory.load().length)
   const [cleared, setCleared] = useState(false)
-  const start = () => (aiReady ? props.onStartAi() : props.onStartOffline(true))
+  const start = () => (aiReady ? props.onStartAi() : props.onStartOffline())
 
   const reset = () => {
     if (!window.confirm(ts.memoryConfirm)) return
@@ -90,7 +90,8 @@ export default function SetupStep(props: {
         <input
           className="dock-topic"
           type="text"
-          value={props.field}
+          disabled={!aiReady}
+          value={aiReady ? props.field : ''}
           onChange={(e) => props.onField(e.target.value)}
           placeholder={ts.placeholder[config.target]}
           aria-label={ts.field}
@@ -113,7 +114,7 @@ export default function SetupStep(props: {
 
       <div className="step-actions">
         {aiReady && (
-          <button className="btn btn-secondary" onClick={() => props.onStartOffline(false)}>
+          <button className="btn btn-secondary" onClick={props.onStartOffline}>
             <Icon name="box" /> {ts.startBank}
           </button>
         )}

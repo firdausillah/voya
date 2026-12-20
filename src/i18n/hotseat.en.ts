@@ -18,8 +18,7 @@ const hotSeatEn: typeof hotSeatId = {
     minutes: (n: number) => `${n} min`,
     field: 'Your own field',
     fieldDesc: 'Type a field if you like, for example one that fits your lesson. Leave it empty to let the AI pick fields for the level.',
-    fieldNoAi:
-      'Type a field if you like. Without an API key, the card only has a title and general questions. Leave it empty to use the ready-made cards.',
+    fieldNoAi: 'Your own field needs an API key. Without one, Hot Seat uses the ready-made cards.',
     placeholder: { en: 'Example: Recycling', id: 'Example: Sampah plastik' },
     memory: 'Card memory',
     memoryCount: (n: number) => `${n} cards have already appeared in this browser, so they are left out for now.`,

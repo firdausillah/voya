@@ -20,7 +20,7 @@ const dermagaEn: typeof dermagaId = {
     topic: 'Topic for the AI',
     topicDesc: 'Type a topic if you like, or leave it empty for everyday topics.',
     placeholder: { en: 'Example: Food and cooking', id: 'Example: Makanan dan memasak' },
-    needAi: 'Without an API key, Dermaga uses ready-made questions.',
+    needAi: 'An AI topic needs an API key. Without one, Dermaga uses ready-made questions.',
     retell: 'Retell at the end',
     retellOn: 'Use retelling',
     retellOff: 'No retelling',

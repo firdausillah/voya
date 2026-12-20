@@ -93,25 +93,20 @@ export default function SetupStep(props: {
 
       <section className="card">
         <h2><Icon name="sparkle" /> {ts.topic}</h2>
-        {aiReady ? (
-          <>
-            <p className="muted small">{ts.topicDesc}</p>
-            <input
-              className="dock-topic"
-              type="text"
-              value={props.topic}
-              onChange={(e) => props.onTopic(e.target.value)}
-              placeholder={ts.placeholder[config.target]}
-              aria-label={ts.topic}
-              maxLength={120}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter') props.onStartAi()
-              }}
-            />
-          </>
-        ) : (
-          <p className="muted small">{ts.needAi}</p>
-        )}
+        <p className="muted small">{aiReady ? ts.topicDesc : ts.needAi}</p>
+        <input
+          className="dock-topic"
+          type="text"
+          disabled={!aiReady}
+          value={aiReady ? props.topic : ''}
+          onChange={(e) => props.onTopic(e.target.value)}
+          placeholder={ts.placeholder[config.target]}
+          aria-label={ts.topic}
+          maxLength={120}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') props.onStartAi()
+          }}
+        />
       </section>
 
       <section className="card">
