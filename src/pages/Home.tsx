@@ -20,7 +20,7 @@ interface GameCard {
 }
 
 const GAMES: GameCard[] = [
-  { id: 'werewolf', title: 'Werewolf', art: '/brand/role-werewolf.webp', device: 'phones', color: 'var(--turquoise)', path: '/game/werewolf' },
+  { id: 'werewolf', title: 'Werewolf', art: '/brand/game-werewolf.webp', device: 'phones', color: 'var(--turquoise)', path: '/game/werewolf' },
   { id: 'dermaga', title: (t) => t.dermaga.name, art: '/brand/game-dermaga.webp', device: 'shared', color: 'var(--sun)', path: '/game/dermaga' },
   { id: 'islandHopping', title: 'Island Hopping', art: '/brand/game-island-hopping.webp', device: 'shared', color: 'var(--ocean)', path: '/game/island-hopping' },
   { id: 'hotSeat', title: 'Hot Seat', art: '/brand/game-hot-seat.webp', device: 'shared', color: 'var(--coral)', path: '/game/hot-seat' },
