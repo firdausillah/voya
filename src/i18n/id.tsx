@@ -4,6 +4,7 @@ import Icon from '../components/Icon'
 import { RoleList } from '../games/werewolf/parts'
 import werewolf from './werewolf.id'
 import dermaga from './dermaga.id'
+import hotSeat from './hotseat.id'
 
 /** Kamus Bahasa Indonesia: sumber kunci untuk semua bahasa tampilan. */
 const id = {
@@ -46,7 +47,7 @@ const id = {
       werewolf: 'Cari werewolf yang menyamar jadi warga. Tiap pemain mendapat peran rahasia di HP, lalu berdiskusi dan menuduh.',
       describeIt: 'Jelaskan sebuah benda tanpa menyebut namanya.',
       wouldYouRather: 'Pilih satu dari dua pilihan, lalu ceritakan alasanmu.',
-      hotSeat: 'Satu pemain duduk di kursi panas dan menjawab pertanyaan teman-temannya.',
+      hotSeat: 'Satu pemain jadi pakar dadakan di acara talk show. Pembawa acara dan penonton bergantian bertanya.',
     },
   },
 
@@ -331,6 +332,8 @@ const id = {
 
   dermaga,
 
+  hotSeat,
+
   guide: {
     title: 'Panduan Moderator',
     body: (
@@ -526,6 +529,32 @@ const id = {
           <p className="tip">
             <Icon name="bulb" /> Pertanyaan yang sudah keluar tidak dimunculkan lagi di sesi berikutnya. Mau memakai
             pertanyaan yang sama lagi? Klik <strong>Reset ingatan</strong> di pengaturan Dermaga.
+          </p>
+        </section>
+
+        <section className="card guide">
+          <h2>
+            <Icon name="mic" /> Cara main Hot Seat
+          </h2>
+          <p className="muted">Talk show dadakan. Siapa jadi pakar dan pembawa acara diatur moderator.</p>
+          <ol>
+            <li>Atur bahasa, level, dan durasi per giliran. Ketik bidang sendiri kalau mau.</li>
+            <li>
+              Pembawa acara membacakan naskah pembuka, lalu klik <strong>Mulai acara</strong>. Dia mengajukan 1–2
+              pertanyaan dari contoh atau buatan sendiri.
+            </li>
+            <li>
+              Klik <strong>Lempar ke penonton</strong>. Penonton bergantian bertanya sampai bel berbunyi.
+            </li>
+            <li>
+              Pakar menjawab dengan yakin, walaupun karangan. <strong>Hasil penelitian</strong> di kartu bisa jadi
+              pegangan.
+            </li>
+            <li>Saat bel berbunyi, ganti pakar dan pembawa acara, lalu klik Pakar berikutnya.</li>
+          </ol>
+          <p className="tip">
+            <Icon name="bulb" /> Seperti Dermaga, kartu yang sudah keluar tidak dimunculkan lagi. Klik{' '}
+            <strong>Reset ingatan</strong> di pengaturan Hot Seat untuk memakainya lagi.
           </p>
         </section>
 

@@ -14,6 +14,7 @@ import LangToggle from './components/LangToggle'
 const IslandHopping = lazy(() => import('./games/island-hopping/IslandHopping'))
 const ChangeCourse = lazy(() => import('./games/change-course/ChangeCourse'))
 const Dermaga = lazy(() => import('./games/dermaga/Dermaga'))
+const HotSeat = lazy(() => import('./games/hot-seat/HotSeat'))
 const Werewolf = lazy(() => import('./games/werewolf/Werewolf'))
 const WerewolfHost = lazy(() => import('./games/werewolf/Host'))
 const WerewolfPlayer = lazy(() => import('./games/werewolf/Player'))
@@ -62,6 +63,7 @@ export default function App() {
             <Route path="/game/island-hopping" element={<IslandHopping />} />
             <Route path="/game/change-course" element={<ChangeCourse />} />
             <Route path="/game/dermaga" element={<Dermaga />} />
+            <Route path="/game/hot-seat" element={<HotSeat />} />
             <Route path="/game/werewolf" element={<Werewolf />} />
             <Route path="/game/werewolf/host" element={<WerewolfHost />} />
             <Route path="/game/werewolf/main" element={<WerewolfPlayer />} />

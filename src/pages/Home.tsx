@@ -23,10 +23,10 @@ const GAMES: GameCard[] = [
   { id: 'dermaga', title: (t) => t.dermaga.name, art: '/brand/game-dermaga.webp', device: 'shared', color: 'var(--sun)', path: '/game/dermaga' },
   { id: 'islandHopping', title: 'Island Hopping', art: '/brand/game-island-hopping.webp', device: 'shared', color: 'var(--ocean)', path: '/game/island-hopping' },
   { id: 'changeCourse', title: (t) => t.changeCourse.name, art: '/brand/game-change-course.webp', device: 'shared', color: 'var(--coral)', path: '/game/change-course' },
+  { id: 'hotSeat', title: 'Hot Seat', art: '/brand/game-hot-seat.webp', device: 'shared', color: 'var(--coral)', path: '/game/hot-seat' },
   { id: 'werewolf', title: 'Werewolf', art: '/brand/role-werewolf.webp', device: 'phones', color: 'var(--turquoise)', path: '/game/werewolf' },
   { id: 'describeIt', title: 'Describe It', art: '/brand/game-describe-it.webp', device: 'shared', color: 'var(--sun)' },
   { id: 'wouldYouRather', title: 'Would You Rather', art: '/brand/game-would-you-rather.webp', device: 'shared', color: 'var(--turquoise)' },
-  { id: 'hotSeat', title: 'Hot Seat', art: '/brand/game-hot-seat.webp', device: 'shared', color: 'var(--coral)' },
 ]
 
 const FILTERS = ['all', 'shared', 'phones'] as const

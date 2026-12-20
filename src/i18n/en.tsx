@@ -4,6 +4,7 @@ import Icon from '../components/Icon'
 import { RoleList } from '../games/werewolf/parts'
 import werewolf from './werewolf.en'
 import dermaga from './dermaga.en'
+import hotSeat from './hotseat.en'
 import type { Dict } from '.'
 
 /** English dictionary. Must have exactly the same keys as id.tsx (checked by TypeScript). */
@@ -47,7 +48,7 @@ const en: Dict = {
       werewolf: 'Find the werewolf hiding among the villagers. Everyone gets a secret role on their phone, then talks and accuses.',
       describeIt: 'Describe an object without saying its name.',
       wouldYouRather: 'Pick one of two options, then explain your reason.',
-      hotSeat: 'One player sits in the hot seat and answers questions from the group.',
+      hotSeat: 'One player becomes a surprise expert on a talk show. The host and the audience take turns asking questions.',
     },
   },
 
@@ -331,6 +332,8 @@ const en: Dict = {
 
   dermaga,
 
+  hotSeat,
+
   guide: {
     title: 'Moderator Guide',
     body: (
@@ -524,6 +527,32 @@ const en: Dict = {
           <p className="tip">
             <Icon name="bulb" /> Questions that already appeared are left out of later sessions. Want the same questions
             again? Click <strong>Reset memory</strong> in the Dermaga settings.
+          </p>
+        </section>
+
+        <section className="card guide">
+          <h2>
+            <Icon name="mic" /> How to play Hot Seat
+          </h2>
+          <p className="muted">A surprise talk show. The moderator chooses who is the expert and who is the host.</p>
+          <ol>
+            <li>Choose the language, level, and time per turn. Type your own field if you like.</li>
+            <li>
+              The host reads the opening line, then click <strong>Start the show</strong>. The host asks 1–2 questions,
+              from the samples or their own.
+            </li>
+            <li>
+              Click <strong>Pass to the audience</strong>. The audience takes turns asking until the bell rings.
+            </li>
+            <li>
+              The expert answers with confidence, even if it is made up. The <strong>research findings</strong> on the
+              card help.
+            </li>
+            <li>When the bell rings, change the expert and the host, then click Next expert.</li>
+          </ol>
+          <p className="tip">
+            <Icon name="bulb" /> Like Dermaga, cards that already appeared are left out. Click{' '}
+            <strong>Reset memory</strong> in the Hot Seat settings to use them again.
           </p>
         </section>
 
