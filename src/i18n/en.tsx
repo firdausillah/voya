@@ -3,6 +3,7 @@ import Ext from '../components/Ext'
 import Icon from '../components/Icon'
 import { RoleList } from '../games/werewolf/parts'
 import werewolf from './werewolf.en'
+import dermaga from './dermaga.en'
 import type { Dict } from '.'
 
 /** English dictionary. Must have exactly the same keys as id.tsx (checked by TypeScript). */
@@ -40,6 +41,7 @@ const en: Dict = {
     joinButton: 'Join',
     joinLabel: '4-digit code',
     games: {
+      dermaga: 'A warm-up in pairs. The app gives a conversation question and a timer, then players change partners every round.',
       islandHopping: 'Sail from island to island while building a story together. Each player adds one sentence using the word that appears.',
       changeCourse: 'Act out a funny situation. When the bell rings, the player changes what they just said, then the story goes on.',
       werewolf: 'Find the werewolf hiding among the villagers. Everyone gets a secret role on their phone, then talks and accuses.',
@@ -327,6 +329,8 @@ const en: Dict = {
 
   werewolf,
 
+  dermaga,
+
   guide: {
     title: 'Moderator Guide',
     body: (
@@ -494,6 +498,33 @@ const en: Dict = {
             </li>
             <li>The bell is not for correcting grammar. Note mistakes and discuss them after the scene.</li>
           </ol>
+        </section>
+
+        <section className="card guide">
+          <h2>
+            <Icon name="users" /> How to play Dermaga
+          </h2>
+          <p className="muted">A warm-up at the start of a session. The moderator sets up the pairs in class.</p>
+          <ol>
+            <li>Choose the language, level, number of rounds, and time. Type a topic if you use the AI.</li>
+            <li>
+              Read the question aloud, then click <strong>Start chatting</strong>. Partners take turns asking and
+              answering.
+            </li>
+            <li>
+              Running out of things to say? Use <strong>Ask more</strong>. Question not a good fit? Click{' '}
+              <strong>Skip</strong>.
+            </li>
+            <li>When the bell rings, everyone changes partners, then click Next round.</li>
+            <li>
+              If <strong>retelling</strong> is on, pick one player to retell their partner's answer, then the partner
+              confirms it.
+            </li>
+          </ol>
+          <p className="tip">
+            <Icon name="bulb" /> Questions that already appeared are left out of later sessions. Want the same questions
+            again? Click <strong>Reset memory</strong> in the Dermaga settings.
+          </p>
         </section>
 
         <section className="card guide">

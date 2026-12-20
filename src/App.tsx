@@ -5,6 +5,7 @@ import Guide from './pages/Guide'
 import NotFound from './pages/NotFound'
 import IslandHopping from './games/island-hopping/IslandHopping'
 import ChangeCourse from './games/change-course/ChangeCourse'
+import Dermaga from './games/dermaga/Dermaga'
 import Werewolf from './games/werewolf/Werewolf'
 import WerewolfHost from './games/werewolf/Host'
 import WerewolfPlayer from './games/werewolf/Player'
@@ -48,6 +49,7 @@ export default function App() {
           <Route path="/panduan" element={<Guide />} />
           <Route path="/game/island-hopping" element={<IslandHopping />} />
           <Route path="/game/change-course" element={<ChangeCourse />} />
+          <Route path="/game/dermaga" element={<Dermaga />} />
           <Route path="/game/werewolf" element={<Werewolf />} />
           <Route path="/game/werewolf/host" element={<WerewolfHost />} />
           <Route path="/game/werewolf/main" element={<WerewolfPlayer />} />

@@ -2892,3 +2892,109 @@ body.in-game .footer {
 .night-gone p {
   margin: 0.2rem 0 0;
 }
+
+/* ---------- Dermaga ---------- */
+
+.dock-head-art {
+  display: block;
+  width: min(260px, 70vw);
+  margin: 0 auto 0.4rem;
+}
+
+.dock-topic {
+  width: 100%;
+}
+
+.dock-timer {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 190px;
+  justify-content: center;
+  padding: 0.45rem 1.2rem;
+  border-radius: var(--radius-pill);
+  background: #fff;
+  border: 1px solid var(--line);
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+
+.dock-timer > :not(.dock-timer-bar) {
+  position: relative;
+}
+
+.dock-timer.running {
+  color: var(--ocean-dark);
+}
+
+.dock-timer.done {
+  color: var(--sun-ink);
+  background: var(--sun-soft);
+  border-color: var(--sun);
+}
+
+.dock-timer-bar {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--turquoise-soft);
+  transition: width 1s linear;
+}
+
+.dock-banner {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1.6rem;
+  border-radius: var(--radius-pill);
+  background: var(--sun);
+  color: var(--sun-ink);
+  font-size: clamp(1.3rem, 3vw, 2rem);
+  font-weight: 900;
+  animation: pop 0.35s ease;
+}
+
+.dock-question {
+  text-align: center;
+  padding: clamp(1.4rem, 4vw, 2.6rem);
+}
+
+.dock-question h1 {
+  font-size: clamp(1.8rem, 4.4vw, 3.2rem);
+  margin: 0.4rem 0 0;
+}
+
+.dock-question .bi-translation {
+  font-size: 0.55em;
+  font-weight: 700;
+}
+
+.dock-kind {
+  display: inline-block;
+  padding: 0.2rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background: var(--turquoise-soft);
+  color: var(--turquoise-dark);
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+
+.dock-help {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 0.9rem;
+}
+
+.dock-help .card {
+  margin: 0;
+}
+
+.dock-starter {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+}

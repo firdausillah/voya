@@ -3,6 +3,7 @@ import Ext from '../components/Ext'
 import Icon from '../components/Icon'
 import { RoleList } from '../games/werewolf/parts'
 import werewolf from './werewolf.id'
+import dermaga from './dermaga.id'
 
 /** Kamus Bahasa Indonesia: sumber kunci untuk semua bahasa tampilan. */
 const id = {
@@ -39,6 +40,7 @@ const id = {
     joinButton: 'Gabung',
     joinLabel: 'Kode 4 angka',
     games: {
+      dermaga: 'Pemanasan berpasangan. Aplikasi memberi pertanyaan pemantik dan timer, lalu pemain ganti pasangan tiap ronde.',
       islandHopping: 'Berlayar dari pulau ke pulau sambil membangun cerita bersama. Tiap pemain menambah satu kalimat dari kata yang muncul.',
       changeCourse: 'Main peran dalam situasi lucu. Begitu bel berbunyi, pemain mengganti ucapan terakhirnya, lalu cerita lanjut.',
       werewolf: 'Cari werewolf yang menyamar jadi warga. Tiap pemain mendapat peran rahasia di HP, lalu berdiskusi dan menuduh.',
@@ -327,6 +329,8 @@ const id = {
 
   werewolf,
 
+  dermaga,
+
   guide: {
     title: 'Panduan Moderator',
     body: (
@@ -497,6 +501,32 @@ const id = {
             </li>
             <li>Bel bukan untuk mengoreksi grammar. Catat kesalahannya dan bahas setelah adegan selesai.</li>
           </ol>
+        </section>
+
+        <section className="card guide">
+          <h2>
+            <Icon name="users" /> Cara main Dermaga
+          </h2>
+          <p className="muted">Pemanasan di awal sesi. Pasangan diatur moderator di kelas.</p>
+          <ol>
+            <li>Atur bahasa, level, jumlah ronde, dan durasi. Ketik topik kalau memakai AI.</li>
+            <li>
+              Bacakan pertanyaannya, lalu klik <strong>Mulai ngobrol</strong>. Pasangan bergantian bertanya dan menjawab.
+            </li>
+            <li>
+              Obrolan cepat habis? Pakai <strong>Tanya lagi</strong>. Pertanyaannya kurang cocok? Klik{' '}
+              <strong>Lewati</strong>.
+            </li>
+            <li>Saat bel berbunyi, semua ganti pasangan, lalu klik Ronde berikutnya.</li>
+            <li>
+              Kalau <strong>cerita ulang</strong> dipakai, tunjuk satu pemain untuk menceritakan jawaban pasangannya,
+              lalu pasangannya memastikan.
+            </li>
+          </ol>
+          <p className="tip">
+            <Icon name="bulb" /> Pertanyaan yang sudah keluar tidak dimunculkan lagi di sesi berikutnya. Mau memakai
+            pertanyaan yang sama lagi? Klik <strong>Reset ingatan</strong> di pengaturan Dermaga.
+          </p>
         </section>
 
         <section className="card guide">
