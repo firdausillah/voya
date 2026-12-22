@@ -41,9 +41,9 @@ redis.call('HSET', KEYS[1], 'rev', ARGV[2], 'data', ARGV[3])
 redis.call('EXPIRE', KEYS[1], ARGV[4])
 return 1`
 
-/** Upstash Redis lewat REST. @param {string} url @param {string} token @returns {Store} */
-export function redisStore(url, token) {
-  const key = (/** @type {string} */ code) => `voya:werewolf:${code}`
+/** Upstash Redis lewat REST. Tiap game punya awalan kunci sendiri, jadi ruangnya tidak bisa saling dibuka. @param {string} url @param {string} token @param {string} [game] @returns {Store} */
+export function redisStore(url, token, game = 'werewolf') {
+  const key = (/** @type {string} */ code) => `voya:${game}:${code}`
   const run = async (/** @type {string[]} */ command) => {
     const res = await fetch(url, {
       method: 'POST',
@@ -73,9 +73,9 @@ export function redisStore(url, token) {
   }
 }
 
-/** Nama variabel dari integrasi Vercel bisa KV_* atau UPSTASH_*. @param {Record<string, string | undefined>} env */
-export function storeFromEnv(env) {
+/** Nama variabel dari integrasi Vercel bisa KV_* atau UPSTASH_*. @param {Record<string, string | undefined>} env @param {string} [game] */
+export function storeFromEnv(env, game) {
   const url = env.KV_REST_API_URL ?? env.UPSTASH_REDIS_REST_URL
   const token = env.KV_REST_API_TOKEN ?? env.UPSTASH_REDIS_REST_TOKEN
-  return url && token ? redisStore(url, token) : null
+  return url && token ? redisStore(url, token, game) : null
 }

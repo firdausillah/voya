@@ -15,6 +15,9 @@ const IslandHopping = lazy(() => import('./games/island-hopping/IslandHopping'))
 const ChangeCourse = lazy(() => import('./games/change-course/ChangeCourse'))
 const Dermaga = lazy(() => import('./games/dermaga/Dermaga'))
 const HotSeat = lazy(() => import('./games/hot-seat/HotSeat'))
+const Stowaway = lazy(() => import('./games/stowaway/Stowaway'))
+const StowawayHost = lazy(() => import('./games/stowaway/Host'))
+const StowawayPlayer = lazy(() => import('./games/stowaway/Player'))
 const Werewolf = lazy(() => import('./games/werewolf/Werewolf'))
 const WerewolfHost = lazy(() => import('./games/werewolf/Host'))
 const WerewolfPlayer = lazy(() => import('./games/werewolf/Player'))
@@ -64,6 +67,9 @@ export default function App() {
             <Route path="/game/change-course" element={<ChangeCourse />} />
             <Route path="/game/dermaga" element={<Dermaga />} />
             <Route path="/game/hot-seat" element={<HotSeat />} />
+            <Route path="/game/penumpang-gelap" element={<Stowaway />} />
+            <Route path="/game/penumpang-gelap/host" element={<StowawayHost />} />
+            <Route path="/game/penumpang-gelap/main" element={<StowawayPlayer />} />
             <Route path="/game/werewolf" element={<Werewolf />} />
             <Route path="/game/werewolf/host" element={<WerewolfHost />} />
             <Route path="/game/werewolf/main" element={<WerewolfPlayer />} />

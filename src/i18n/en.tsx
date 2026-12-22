@@ -5,6 +5,7 @@ import { RoleList } from '../games/werewolf/parts'
 import werewolf from './werewolf.en'
 import dermaga from './dermaga.en'
 import hotSeat from './hotseat.en'
+import stowaway from './stowaway.en'
 import type { Dict } from '.'
 
 /** English dictionary. Must have exactly the same keys as id.tsx (checked by TypeScript). */
@@ -41,6 +42,7 @@ const en: Dict = {
     joinTitle: 'Got a game code?',
     joinButton: 'Join',
     joinLabel: '4-digit code',
+    joinWhich: 'This code exists in two games. Pick yours:',
     games: {
       dermaga: 'A warm-up in pairs. The app gives a conversation question and a timer, then players change partners every round.',
       islandHopping: 'Sail from island to island while building a story together. Each player adds one sentence using the word that appears.',
@@ -49,6 +51,7 @@ const en: Dict = {
       describeIt: 'Describe an object without saying its name.',
       wouldYouRather: 'Pick one of two options, then explain your reason.',
       hotSeat: 'One player becomes a surprise expert on a talk show. The host and the audience take turns asking questions.',
+      stowaway: 'The whole crew shares a secret word, except the stowaway. Give clues, discuss, then vote on your phones.',
     },
   },
 
@@ -333,6 +336,7 @@ const en: Dict = {
   dermaga,
 
   hotSeat,
+  stowaway,
 
   guide: {
     title: 'Moderator Guide',
@@ -553,6 +557,34 @@ const en: Dict = {
           <p className="tip">
             <Icon name="bulb" /> Like Dermaga, cards that already appeared are left out. Click{' '}
             <strong>Reset memory</strong> in the Hot Seat settings to use them again.
+          </p>
+        </section>
+
+        <section className="card guide">
+          <h2>🕵️ How to play Stowaway</h2>
+          <p className="muted">4–12 players, each with their own phone. The moderator guides and does not play.</p>
+          <ol>
+            <li>
+              The moderator creates a room and shares the <strong>4-digit code</strong>. Players join on their phones.
+            </li>
+            <li>
+              Click <strong>Deal the words</strong>. The crew all get the same word, the stowaway gets a similar one.
+              Nobody knows who the stowaway is, not even the stowaway.
+            </li>
+            <li>Each player gives a one-sentence clue, without saying the word or repeating an earlier clue.</li>
+            <li>Discuss whose clue felt different, then everyone picks one person on their phone.</li>
+            <li>
+              The player with the most votes leaves and becomes a <strong>witness</strong>: they may ask one question
+              in every discussion, but do not vote. After a tie, vote again once.
+            </li>
+            <li>
+              When every stowaway is caught, the last one may guess the crew&apos;s word. A right guess means the
+              stowaway wins. Stowaways also win when they equal the crew in number.
+            </li>
+          </ol>
+          <p className="tip">
+            <Icon name="bulb" /> The moderator screen is safe to project. Did someone leave in the middle of the game?
+            Click the cross next to their name.
           </p>
         </section>
 

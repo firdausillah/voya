@@ -1,5 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import type { PublicView } from './types'
+
+/** Yang dibutuhkan penghubung ini dari tampilan ruang game apa pun. */
+interface RoomView {
+  rev: number
+  now: number
+  code: string
+}
 
 /** Galat dari server; `code` punya pesannya di kamus (werewolf.errors). */
 export class RoomError extends Error {
@@ -10,10 +16,10 @@ export class RoomError extends Error {
   }
 }
 
-export async function callServer<T>(body: object): Promise<T> {
+export async function callServer<T>(body: object, path = '/api/werewolf'): Promise<T> {
   let res: Response
   try {
-    res = await fetch('/api/werewolf', {
+    res = await fetch(path, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),
@@ -35,7 +41,7 @@ const FINAL = new Set(['roomNotFound', 'removed', 'forbidden', 'noDb'])
  * Menjaga tampilan ruang tetap baru dengan bertanya ke server secara berkala.
  * Berhenti saat layar disembunyikan (hemat baterai dan kuota), lalu langsung mengejar saat dibuka lagi.
  */
-export function useRoom<V extends PublicView>(auth: object | null, intervalMs: number) {
+export function useRoom<V extends RoomView>(auth: object | null, intervalMs: number, path?: string) {
   const [view, setView] = useState<V | null>(null)
   const [error, setError] = useState('')
   /** Selisih jam server dan jam perangkat, untuk timer. */
@@ -65,7 +71,7 @@ export function useRoom<V extends PublicView>(auth: object | null, intervalMs: n
       if (document.hidden) return
       busy = true
       try {
-        const res = await callServer<{ view?: V }>({ ...JSON.parse(key), action: 'view', since: latest.current?.rev })
+        const res = await callServer<{ view?: V }>({ ...JSON.parse(key), action: 'view', since: latest.current?.rev }, path)
         if (stopped) return
         if (res.view) accept(res.view)
         setError('')
@@ -86,7 +92,7 @@ export function useRoom<V extends PublicView>(auth: object | null, intervalMs: n
       clearTimeout(timer)
       document.removeEventListener('visibilitychange', poll)
     }
-  }, [key, intervalMs, accept])
+  }, [key, intervalMs, path, accept])
 
   return { view, error, clock, accept }
 }
@@ -107,9 +113,6 @@ export interface PlayerSession {
   key: string
 }
 
-const HOST_KEY = 'voya:werewolf:host'
-const PLAYER_KEY = 'voya:werewolf:player'
-
 function read<T>(key: string): T | null {
   try {
     return JSON.parse(localStorage.getItem(key) ?? 'null') as T | null
@@ -127,8 +130,10 @@ function write(key: string, value: object | null) {
   }
 }
 
-export const hostSession = { get: () => read<HostSession>(HOST_KEY), set: (s: HostSession | null) => write(HOST_KEY, s) }
-export const playerSession = {
-  get: () => read<PlayerSession>(PLAYER_KEY),
-  set: (s: PlayerSession | null) => write(PLAYER_KEY, s),
-}
+export const sessionStore = <T extends object>(key: string) => ({
+  get: () => read<T>(key),
+  set: (s: T | null) => write(key, s),
+})
+
+export const hostSession = sessionStore<HostSession>('voya:werewolf:host')
+export const playerSession = sessionStore<PlayerSession>('voya:werewolf:player')

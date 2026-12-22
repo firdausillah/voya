@@ -5,6 +5,7 @@ import { RoleList } from '../games/werewolf/parts'
 import werewolf from './werewolf.id'
 import dermaga from './dermaga.id'
 import hotSeat from './hotseat.id'
+import stowaway from './stowaway.id'
 
 /** Kamus Bahasa Indonesia: sumber kunci untuk semua bahasa tampilan. */
 const id = {
@@ -40,6 +41,7 @@ const id = {
     joinTitle: 'Punya kode permainan?',
     joinButton: 'Gabung',
     joinLabel: 'Kode 4 angka',
+    joinWhich: 'Kode ini ada di dua game. Pilih gamemu:',
     games: {
       dermaga: 'Pemanasan berpasangan. Aplikasi memberi pertanyaan pemantik dan timer, lalu pemain ganti pasangan tiap ronde.',
       islandHopping: 'Berlayar dari pulau ke pulau sambil membangun cerita bersama. Tiap pemain menambah satu kalimat dari kata yang muncul.',
@@ -48,6 +50,7 @@ const id = {
       describeIt: 'Jelaskan sebuah benda tanpa menyebut namanya.',
       wouldYouRather: 'Pilih satu dari dua pilihan, lalu ceritakan alasanmu.',
       hotSeat: 'Satu pemain jadi pakar dadakan di acara talk show. Pembawa acara dan penonton bergantian bertanya.',
+      stowaway: 'Semua awak punya kata rahasia yang sama, kecuali penyusupnya. Beri petunjuk, diskusi, lalu voting lewat HP.',
     },
   },
 
@@ -333,6 +336,7 @@ const id = {
   dermaga,
 
   hotSeat,
+  stowaway,
 
   guide: {
     title: 'Panduan Moderator',
@@ -555,6 +559,36 @@ const id = {
           <p className="tip">
             <Icon name="bulb" /> Seperti Dermaga, kartu yang sudah keluar tidak dimunculkan lagi. Klik{' '}
             <strong>Reset ingatan</strong> di pengaturan Hot Seat untuk memakainya lagi.
+          </p>
+        </section>
+
+        <section className="card guide">
+          <h2>🕵️ Cara main Penumpang Gelap</h2>
+          <p className="muted">4–12 pemain, masing-masing memakai HP. Moderator memandu dan tidak ikut bermain.</p>
+          <ol>
+            <li>
+              Moderator membuat ruang dan membagikan <strong>kode 4 angka</strong>. Pemain bergabung dari HP.
+            </li>
+            <li>
+              Klik <strong>Bagikan kata</strong>. Semua awak mendapat kata yang sama, penyusup mendapat kata yang mirip.
+              Tidak ada yang tahu siapa penyusupnya, termasuk dia sendiri.
+            </li>
+            <li>
+              Tiap pemain memberi satu kalimat petunjuk, tanpa menyebut katanya atau mengulang petunjuk orang lain.
+            </li>
+            <li>Diskusikan petunjuk siapa yang terasa berbeda, lalu semua memilih satu orang di HP.</li>
+            <li>
+              Suara terbanyak keluar dan jadi <strong>saksi</strong>: boleh mengajukan satu pertanyaan tiap diskusi,
+              tapi tidak ikut voting. Kalau seri, voting diulang sekali.
+            </li>
+            <li>
+              Kalau semua penyusup tertangkap, yang terakhir boleh menebak kata awak. Tebakan benar berarti penyusup
+              menang. Penyusup juga menang kalau jumlahnya sama dengan awak.
+            </li>
+          </ol>
+          <p className="tip">
+            <Icon name="bulb" /> Layar moderator aman ditampilkan di proyektor. Ada yang pulang di tengah permainan? Klik
+            tanda silang di samping namanya.
           </p>
         </section>
 

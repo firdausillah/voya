@@ -3026,3 +3026,97 @@ body.in-game .footer {
 .dock-help .starters + h2 {
   margin-top: 1.2rem;
 }
+
+/* ---------- Penumpang Gelap ---------- */
+
+.join-note {
+  flex-basis: 100%;
+  margin: 0;
+  text-align: center;
+}
+
+.stow-stage {
+  text-align: center;
+}
+
+.stow-stage h1 {
+  margin: 0.3rem 0;
+}
+
+.stow-speaker {
+  font-size: clamp(2.4rem, 9vw, 4.5rem);
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+  color: var(--ocean);
+}
+
+.stow-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.7rem;
+  margin-top: 1rem;
+}
+
+.stow-count {
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.stow-role {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--ocean-dark);
+}
+
+.stow-role.is-stowaway {
+  color: var(--coral-dark, #c2410c);
+}
+
+.stow-emoji {
+  font-size: 3.4rem;
+  line-height: 1.1;
+}
+
+.stow-words {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.8rem;
+  margin-top: 0.8rem;
+}
+
+.stow-word {
+  padding: 0.9rem;
+  border-radius: 18px;
+  background: var(--ocean-soft);
+  color: var(--ink);
+  text-align: center;
+}
+
+.stow-word.stowaway {
+  background: var(--sun-soft);
+}
+
+.stow-word strong {
+  display: block;
+  font-size: 1.8rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.stow-ballot {
+  justify-content: center;
+  margin: 0.8rem 0 1rem;
+}
+
+.phone-guide.stow-turn {
+  padding: 0.8rem;
+  border-radius: 16px;
+  background: var(--sun-soft);
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.stow-secret {
+  min-height: 170px;
+}

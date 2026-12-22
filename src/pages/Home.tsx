@@ -5,6 +5,8 @@ import { hasAiKey, useSettings } from '../lib/settings'
 import { useT } from '../i18n'
 import type { Dict } from '../i18n'
 import Icon from '../components/Icon'
+import { callServer } from '../games/werewolf/api'
+import type { RoomError } from '../games/werewolf/api'
 
 /** Satu layar untuk semua, atau setiap pemain memakai HP-nya sendiri. */
 type Device = 'shared' | 'phones'
@@ -22,6 +24,7 @@ interface GameCard {
 const GAMES: GameCard[] = [
   { id: 'werewolf', title: 'Werewolf', art: '/brand/game-werewolf.webp', device: 'phones', color: 'var(--turquoise)', path: '/game/werewolf' },
   { id: 'dermaga', title: (t) => t.dermaga.name, art: '/brand/game-dermaga.webp', device: 'shared', color: 'var(--sun)', path: '/game/dermaga' },
+  { id: 'stowaway', title: (t) => t.stowaway.name, art: '/brand/game-stowaway.webp', device: 'phones', color: 'var(--ocean)', path: '/game/penumpang-gelap' },
   { id: 'islandHopping', title: 'Island Hopping', art: '/brand/game-island-hopping.webp', device: 'shared', color: 'var(--ocean)', path: '/game/island-hopping' },
   { id: 'hotSeat', title: 'Hot Seat', art: '/brand/game-hot-seat.webp', device: 'shared', color: 'var(--coral)', path: '/game/hot-seat' },
   { id: 'changeCourse', title: (t) => t.changeCourse.name, art: '/brand/game-change-course.webp', device: 'shared', color: 'var(--coral)', path: '/game/change-course' },
@@ -31,16 +34,43 @@ const GAMES: GameCard[] = [
 
 const FILTERS = ['all', 'shared', 'phones'] as const
 
+/** Game yang memakai kode ruang. Tiap game menyimpan ruangnya sendiri, jadi kodenya dicari di semuanya. */
+const ROOM_GAMES = [
+  { path: '/game/werewolf', api: '/api/werewolf', name: () => 'Werewolf' },
+  { path: '/game/penumpang-gelap', api: '/api/stowaway', name: (t: Dict) => t.stowaway.name },
+]
+
 export default function Home() {
   const settings = useSettings()
   const t = useT()
   const navigate = useNavigate()
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>('all')
   const [code, setCode] = useState('')
+  const [joinError, setJoinError] = useState('')
+  const [searching, setSearching] = useState(false)
+  /** Kode yang kebetulan sama di dua game: pemain memilih sendiri. */
+  const [matches, setMatches] = useState<typeof ROOM_GAMES>([])
 
-  const join = (e: FormEvent) => {
+  const join = async (e: FormEvent) => {
     e.preventDefault()
-    if (code.length === 4) navigate(`/game/werewolf?kode=${code}`)
+    if (code.length !== 4 || searching) return
+    setSearching(true)
+    setJoinError('')
+    setMatches([])
+    const errors: string[] = []
+    const checked = await Promise.all(
+      ROOM_GAMES.map((g) =>
+        callServer({ action: 'view', code }, g.api).then(
+          () => g,
+          (err: RoomError) => void errors.push(err.code),
+        ),
+      ),
+    )
+    const found = checked.filter((g) => g !== undefined)
+    setSearching(false)
+    if (found.length === 1) navigate(`${found[0].path}?kode=${code}`)
+    else if (found.length) setMatches(found)
+    else setJoinError(errors.find((c) => c !== 'roomNotFound') ?? 'roomNotFound')
   }
 
   return (
@@ -102,11 +132,24 @@ export default function Home() {
           placeholder="1234"
           aria-label={t.home.joinLabel}
           value={code}
-          onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))}
+          onChange={(e) => {
+            setCode(e.target.value.replace(/\D/g, ''))
+            setJoinError('')
+            setMatches([])
+          }}
         />
-        <button className="btn btn-primary" disabled={code.length !== 4}>
+        <button className="btn btn-primary" disabled={code.length !== 4 || searching}>
           {t.home.joinButton} <Icon name="arrowRight" />
         </button>
+        {joinError && <p className="error-text join-note" role="alert">{t.werewolf.errors[joinError] ?? t.werewolf.errors.server}</p>}
+        {matches.length > 0 && (
+          <p className="join-note" role="status">
+            {t.home.joinWhich}{' '}
+            {matches.map((g) => (
+              <Link key={g.path} className="btn btn-sm" to={`${g.path}?kode=${code}`}>{g.name(t)}</Link>
+            ))}
+          </p>
+        )}
       </form>
 
       <div className="section-head">
