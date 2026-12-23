@@ -104,7 +104,7 @@ export function WinnerBanner({ winner }: { winner: Winner }) {
   const tw = useT().werewolf
   return (
     <div className="winner-banner">
-      <div className="winner-art">{WINNER_ART[winner].map((src) => <img key={src} src={src} alt="" />)}</div>
+      <img className="winner-art" src={WINNER_ART[winner]} alt="" />
       <h1>{tw.wins[winner]}</h1>
     </div>
   )

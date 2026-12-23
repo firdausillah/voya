@@ -1,4 +1,4 @@
-import type { RoleCounts, RoleId, RoleSet, Winner } from './types'
+import type { GameTime, RoleCounts, RoleId, RoleSet, Winner } from './types'
 
 export const MIN_PLAYERS = 5
 export const MAX_PLAYERS = 20
@@ -34,10 +34,19 @@ export function roleArt(id: RoleId, name = '', games = 0): string {
   return VILLAGERS[(sum + games) % VILLAGERS.length]
 }
 
-export const WINNER_ART: Record<Winner, string[]> = {
-  village: [VILLAGERS[0], VILLAGERS[1], VILLAGERS[3]],
-  wolves: [roleArt('werewolf')],
-  jester: [roleArt('jester')],
+export const WINNER_ART: Record<Winner, string> = {
+  village: '/brand/scene-win-village.webp',
+  wolves: '/brand/scene-win-wolves.webp',
+  jester: '/brand/scene-win-jester.webp',
+}
+
+/** Suasana desa di layar kelas untuk tiap waktu. */
+export const TIME_ART: Record<GameTime, string> = {
+  cards: '/brand/scene-cards.webp',
+  night: '/brand/scene-night.webp',
+  dawn: '/brand/scene-dawn.webp',
+  day: '/brand/scene-day.webp',
+  dusk: '/brand/scene-dusk.webp',
 }
 
 export const SPECIALS: RoleId[] = ['seer', 'guardian', 'hunter', 'witch', 'jester']

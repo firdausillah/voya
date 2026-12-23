@@ -2655,16 +2655,9 @@ body.in-game .footer {
 }
 
 .winner-art {
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-  gap: 0.6rem;
+  width: 100%;
+  max-height: clamp(170px, 34vh, 460px);
   margin-bottom: 0.6rem;
-}
-
-.winner-art img {
-  min-width: 0;
-  height: clamp(110px, 24vh, 220px);
   object-fit: contain;
 }
 
@@ -2861,9 +2854,25 @@ body.in-game .footer {
   max-width: 900px;
 }
 
-.display-time {
-  font-size: clamp(4rem, 12vw, 7.5rem);
-  line-height: 1.1;
+/* Tingginya dibatasi supaya judul, timer, dan daftar pemain tetap muat di proyektor. */
+.display-scene {
+  max-width: 100%;
+  height: clamp(170px, 34vh, 460px);
+  object-fit: contain;
+  animation: scene-in 0.6s ease-out;
+}
+
+@keyframes scene-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .display-scene {
+    animation: none;
+  }
 }
 
 @media (max-width: 640px) {
