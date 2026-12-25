@@ -3,8 +3,8 @@ import type { FormEvent } from 'react'
 import Icon from '../../components/Icon'
 import { useT } from '../../i18n'
 import { loadConfig } from './config'
-import { RoleName } from './parts'
-import { MIN_PLAYERS, SPECIALS, rolesValid, suggestRoles, withVillagers } from './roles'
+import { RoleName, RoleWarnings, SpecialPicker } from './parts'
+import { MIN_PLAYERS, rolesValid, suggestRoles, withVillagers } from './roles'
 import type { HostView, RoleCounts } from './types'
 
 export type Act = (action: string, data?: object) => Promise<void>
@@ -15,13 +15,13 @@ export default function HostLobby(props: { view: HostView; busy: boolean; act: A
   const { view, busy, act, ai } = props
   const tw = useT().werewolf
   const th = tw.host
-  const [set] = useState(() => loadConfig().set)
+  const [saved] = useState(loadConfig)
   const [name, setName] = useState('')
   /** Perubahan host atas susunan awal; tetap berlaku saat pemain bertambah. */
   const [custom, setCustom] = useState<RoleCounts>({})
   const count = view.players.length
   const planned = Math.max(count, MIN_PLAYERS)
-  const roles = withVillagers({ ...suggestRoles(planned, set), ...custom }, planned)
+  const roles = withVillagers({ ...suggestRoles(planned, saved.set, saved.specials), ...custom }, planned)
   const wolves = roles.werewolf ?? 0
 
   const add = (e: FormEvent) => {
@@ -83,19 +83,9 @@ export default function HostLobby(props: { view: HostView; busy: boolean; act: A
             +
           </button>
         </div>
-        <div className="chips">
-          {SPECIALS.map((id) => (
-            <button
-              key={id}
-              className={`chip ${roles[id] ? 'active' : ''}`}
-              aria-pressed={!!roles[id]}
-              onClick={() => setCustom({ ...custom, [id]: roles[id] ? 0 : 1 })}
-            >
-              {roles[id] ? '✓ ' : ''}<RoleName id={id} />
-            </button>
-          ))}
-        </div>
-        <p><RoleName id="villager" /> ×{roles.villager}</p>
+        <SpecialPicker has={(id) => !!roles[id]} onToggle={(id) => setCustom({ ...custom, [id]: roles[id] ? 0 : 1 })} />
+        <p><RoleName id="villager" /> ×{Math.max(0, roles.villager ?? 0)}</p>
+        {count >= MIN_PLAYERS && <RoleWarnings roles={roles} players={count} />}
       </section>
 
       {ai !== 'idle' && (

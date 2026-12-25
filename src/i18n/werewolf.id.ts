@@ -41,6 +41,11 @@ const werewolfId = {
     wolves: 'Menang kalau jumlah werewolf sama dengan atau lebih dari pemain lain.',
     jester: 'Menang kalau kamu dikeluarkan lewat voting.',
   },
+  roleWarnings: {
+    tooMany: 'Role khususnya lebih banyak daripada kursi yang ada. Lepas salah satu atau tambah pemain.',
+    fewVillagers: 'Villager biasa terlalu sedikit, jadi werewolf sulit menyamar.',
+    earlyJester: 'Jester di kelompok kecil bisa membuat permainan cepat selesai.',
+  },
   wins: { village: 'Warga menang!', wolves: 'Werewolf menang!', jester: 'Jester menang!' },
   times: { cards: 'Lihat kartu', night: 'Malam', dawn: 'Pagi', day: 'Siang', dusk: 'Senja' },
 
@@ -63,8 +68,10 @@ const werewolfId = {
     sets: {
       basic: { label: 'Dasar', desc: 'Werewolf, Villager, Seer, Guardian. Cocok untuk pertama kali main.' },
       full: { label: 'Lengkap', desc: 'Ditambah Hunter, Witch, dan Jester.' },
+      custom: { label: 'Atur sendiri', desc: 'Pilih sendiri role khususnya, mulai 5 pemain.' },
     },
     fullLocked: (min: number) => `Butuh minimal ${min} pemain.`,
+    customDesc: 'Klik role untuk memakai atau melepasnya. Jumlah werewolf mengikuti pemain yang datang.',
     preview: (n: number) => `Susunan untuk ${n} pemain. Masih bisa diubah sebelum peran dibagikan.`,
     mood: 'Suasana cerita',
     moods: {

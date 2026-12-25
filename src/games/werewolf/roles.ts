@@ -51,14 +51,14 @@ export const TIME_ART: Record<GameTime, string> = {
 
 export const SPECIALS: RoleId[] = ['seer', 'guardian', 'hunter', 'witch', 'jester']
 
+export const BASICS: RoleId[] = ['seer', 'guardian']
+
 /** Susunan awal: werewolf sekitar seperlima pemain, role khusus satu-satu, sisanya warga. */
-export function suggestRoles(players: number, set: RoleSet): RoleCounts {
+export function suggestRoles(players: number, set: RoleSet, custom: RoleId[] = []): RoleCounts {
   const full = set === 'full' && players >= FULL_FROM
   const werewolf = players < 8 ? 1 : players < 12 ? 2 : players < 16 ? 3 : 4
-  const specials: RoleCounts = full
-    ? { seer: 1, guardian: 1, hunter: 1, witch: 1, jester: 1 }
-    : { seer: 1, guardian: 1 }
-  return withVillagers({ werewolf, ...specials }, players)
+  const picked = set === 'custom' ? custom : full ? SPECIALS : BASICS
+  return withVillagers({ werewolf, ...Object.fromEntries(picked.map((id) => [id, 1])) }, players)
 }
 
 /** Villager selalu mengisi sisa kursi (bisa negatif kalau role lain kebanyakan). */
@@ -70,4 +70,17 @@ export function withVillagers(roles: RoleCounts, players: number): RoleCounts {
 export function rolesValid(roles: RoleCounts, players: number): boolean {
   const wolves = roles.werewolf ?? 0
   return players >= MIN_PLAYERS && wolves >= 1 && wolves * 2 < players && (roles.villager ?? 0) >= 0
+}
+
+export type RoleWarning = 'tooMany' | 'fewVillagers' | 'earlyJester'
+
+/** Susunan yang boleh dipakai tapi berat sebelah. Sekadar saran untuk host, bukan larangan. */
+export function roleWarnings(roles: RoleCounts, players: number): RoleWarning[] {
+  const villagers = roles.villager ?? 0
+  if (villagers < 0) return ['tooMany']
+  const out: RoleWarning[] = []
+  // Satu Villager masih wajar mulai 8 pemain, seperti susunan Lengkap.
+  if (villagers === 0 || (villagers === 1 && players < FULL_FROM)) out.push('fewVillagers')
+  if (roles.jester && players < 7) out.push('earlyJester')
+  return out
 }

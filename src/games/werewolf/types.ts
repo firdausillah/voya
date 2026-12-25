@@ -77,7 +77,8 @@ export interface HostView extends PublicView {
   canUndo: boolean
 }
 
-export type RoleSet = 'basic' | 'full'
+/** custom: host memilih sendiri role khususnya. */
+export type RoleSet = 'basic' | 'full' | 'custom'
 
 /** Suasana cerita: konyol untuk semua umur, atau tegang untuk remaja dan dewasa. */
 export type Mood = 'funny' | 'mystery'
@@ -87,6 +88,8 @@ export interface WolfConfig {
   level: Level
   players: number
   set: RoleSet
+  /** Role khusus yang dipakai kalau set = custom. */
+  specials: RoleId[]
   mood: Mood
   /** Role arwah langsung dibuka. */
   reveal: boolean

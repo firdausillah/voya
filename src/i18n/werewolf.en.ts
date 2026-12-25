@@ -42,6 +42,11 @@ const werewolfEn: typeof werewolfId = {
     wolves: 'You win when there are at least as many werewolves as other players.',
     jester: 'You win if you are voted out.',
   },
+  roleWarnings: {
+    tooMany: 'There are more special roles than seats. Remove one or add players.',
+    fewVillagers: 'There are too few plain villagers, so werewolves have a hard time hiding.',
+    earlyJester: 'In a small group, the Jester can end the game very early.',
+  },
   wins: { village: 'The village wins!', wolves: 'The werewolves win!', jester: 'The Jester wins!' },
   times: { cards: 'Check your card', night: 'Night', dawn: 'Morning', day: 'Day', dusk: 'Evening' },
 
@@ -64,8 +69,10 @@ const werewolfEn: typeof werewolfId = {
     sets: {
       basic: { label: 'Basic', desc: 'Werewolf, Villager, Seer, Guardian. Great for a first game.' },
       full: { label: 'Full', desc: 'Adds Hunter, Witch, and Jester.' },
+      custom: { label: 'Custom', desc: 'Pick the special roles yourself, from 5 players.' },
     },
     fullLocked: (min) => `Needs at least ${min} players.`,
+    customDesc: 'Click a role to add or remove it. The number of werewolves follows how many players join.',
     preview: (n) => `Roles for ${n} players. You can still change them before dealing.`,
     mood: 'Story mood',
     moods: {

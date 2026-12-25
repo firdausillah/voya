@@ -850,6 +850,10 @@ input:focus {
   background: var(--sun);
 }
 
+.custom-roles {
+  margin-top: 0.9rem;
+}
+
 .theme-ideas {
   margin-bottom: 0.9rem;
 }

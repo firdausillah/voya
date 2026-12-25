@@ -3,7 +3,7 @@ import { beep } from '../../components/Timer'
 import Icon from '../../components/Icon'
 import { useT } from '../../i18n'
 import { BiText } from '../change-course/SceneView'
-import { ROLE, ROLES, WINNER_ART, roleArt } from './roles'
+import { ROLE, ROLES, SPECIALS, WINNER_ART, roleArt, roleWarnings } from './roles'
 import type { HostPlayer, PublicPlayer, RoleCounts, RoleId, Story, Winner } from './types'
 
 /** Potongan tampilan yang dipakai bersama oleh layar host, pemain, kelas, dan panduan. */
@@ -40,6 +40,24 @@ export function RoleSummary({ roles }: { roles: RoleCounts }) {
       ))}
     </div>
   )
+}
+
+/** Tombol role khusus: klik untuk memakai atau melepas. */
+export function SpecialPicker({ has, onToggle }: { has: (id: RoleId) => boolean; onToggle: (id: RoleId) => void }) {
+  return (
+    <div className="chips">
+      {SPECIALS.map((id) => (
+        <button key={id} className={`chip ${has(id) ? 'active' : ''}`} aria-pressed={has(id)} onClick={() => onToggle(id)}>
+          {has(id) ? '✓ ' : ''}<RoleName id={id} />
+        </button>
+      ))}
+    </div>
+  )
+}
+
+export function RoleWarnings({ roles, players }: { roles: RoleCounts; players: number }) {
+  const tw = useT().werewolf
+  return roleWarnings(roles, players).map((w) => <p key={w} className="tip" role="status">⚠️ {tw.roleWarnings[w]}</p>)
 }
 
 export function StoryText({ story, show }: { story: Pick<Story, 'items'>; show: boolean }) {

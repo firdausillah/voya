@@ -9,11 +9,11 @@ import { callServer, hostSession, playerSession } from './api'
 import type { RoomError } from './api'
 import { bankContent } from './bank'
 import { loadConfig, saveConfig } from './config'
-import { ErrorNotice, RoleSummary } from './parts'
+import { ErrorNotice, RoleSummary, RoleWarnings, SpecialPicker } from './parts'
 import { FULL_FROM, MAX_PLAYERS, MIN_PLAYERS, suggestRoles } from './roles'
-import type { HostView, Mood, RoleSet, WolfConfig } from './types'
+import type { HostView, Mood, RoleId, RoleSet, WolfConfig } from './types'
 
-const SETS: RoleSet[] = ['basic', 'full']
+const SETS: RoleSet[] = ['basic', 'full', 'custom']
 const MOODS: Mood[] = ['funny', 'mystery']
 
 /** Banyaknya saran tema yang tampil sekaligus. */
@@ -136,6 +136,12 @@ function HostSetup() {
 
   useEffect(() => saveConfig(config), [config])
 
+  const tooFew = config.players < FULL_FROM
+  const activeSet = config.set === 'full' && tooFew ? 'basic' : config.set
+  const roles = suggestRoles(config.players, config.set, config.specials)
+  const toggle = (id: RoleId) =>
+    set({ specials: config.specials.includes(id) ? config.specials.filter((r) => r !== id) : [...config.specials, id] })
+
   const create = async () => {
     setBusy(true)
     setError('')
@@ -165,14 +171,13 @@ function HostSetup() {
       />
       <section className="card">
         <h2><Icon name="box" /> {ts.set}</h2>
-        <div className="choice-grid choice-grid-2">
+        <div className="choice-grid">
           {SETS.map((id) => {
-            const tooFew = config.players < FULL_FROM
             const locked = id === 'full' && tooFew
             return (
               <button
                 key={id}
-                className={`choice ${(tooFew ? 'basic' : config.set) === id ? 'active' : ''}`}
+                className={`choice ${activeSet === id ? 'active' : ''}`}
                 disabled={locked}
                 onClick={() => set({ set: id })}
               >
@@ -182,8 +187,15 @@ function HostSetup() {
             )
           })}
         </div>
+        {activeSet === 'custom' && (
+          <div className="custom-roles">
+            <p className="muted small">{ts.customDesc}</p>
+            <SpecialPicker has={(id) => config.specials.includes(id)} onToggle={toggle} />
+          </div>
+        )}
         <p className="muted small">{ts.preview(config.players)}</p>
-        <RoleSummary roles={suggestRoles(config.players, config.set)} />
+        <RoleSummary roles={roles} />
+        {activeSet === 'custom' && <RoleWarnings roles={roles} players={config.players} />}
       </section>
       <section className="card">
         <h2><Icon name="scroll" /> {ts.mood}</h2>
