@@ -3,6 +3,7 @@ import Icon from '../../components/Icon'
 import { useT } from '../../i18n'
 import { BiText } from '../change-course/SceneView'
 import { NIGHT_CALLS, bi } from './bank'
+import { loadConfig } from './config'
 import type { Act } from './HostLobby'
 import { Picker } from './parts'
 import { roleArt } from './roles'
@@ -16,6 +17,7 @@ export default function NightPanel(props: { view: HostView; busy: boolean; act: 
   const tw = useT().werewolf
   const th = tw.host
   const [at, setAt] = useState(0)
+  const [mood] = useState(() => loadConfig().mood)
 
   // Korban yang baru ditandai malam ini masih bangun kalau dipanggil.
   const marked = view.players.filter((p) => !p.alive && p.cause === 'night' && p.diedRound === view.round)
@@ -49,7 +51,7 @@ export default function NightPanel(props: { view: HostView; busy: boolean; act: 
         <span className="badge">{at + 1}/{steps.length}</span>
       </div>
       <p className="muted small">{th.readAloud}</p>
-      <p className="night-say"><BiText value={bi(step.say, view.config.target)} show /></p>
+      <p className="night-say"><BiText value={bi((mood === 'mystery' && step.mystery) || step.say, view.config.target)} show /></p>
       {gone ? (
         <div className="night-gone"><strong>👻 {th.gone(tw.roles[step.role].name)}</strong><p>{th.pretend}</p></div>
       ) : (

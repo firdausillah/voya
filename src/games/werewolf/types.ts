@@ -79,11 +79,15 @@ export interface HostView extends PublicView {
 
 export type RoleSet = 'basic' | 'full'
 
+/** Suasana cerita: konyol untuk semua umur, atau tegang untuk remaja dan dewasa. */
+export type Mood = 'funny' | 'mystery'
+
 export interface WolfConfig {
   target: TargetLang
   level: Level
   players: number
   set: RoleSet
+  mood: Mood
   /** Role arwah langsung dibuka. */
   reveal: boolean
   timerOn: boolean

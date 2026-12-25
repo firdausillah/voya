@@ -597,7 +597,8 @@ const id = {
           <p className="muted">Setiap pemain memakai HP sendiri. Host memandu dari layarnya dan tidak ikut bermain.</p>
           <ol>
             <li>
-              Host memilih <strong>Buat ruang</strong>, mengatur permainan, lalu membagikan <strong>kode 4 angka</strong>.
+              Host memilih <strong>Buat ruang</strong>, mengatur permainan dan suasana cerita (Kocak atau Misteri), lalu
+              membagikan <strong>kode 4 angka</strong>.
             </li>
             <li>Pemain membuka VOYA di HP, lalu memasukkan kode dan nama. Yang tidak punya HP bisa ditambahkan host.</li>
             <li>
@@ -612,7 +613,7 @@ const id = {
               menunjuk, lalu host menandai siapa yang jadi arwah.
             </li>
             <li>
-              <strong>Pagi:</strong> cerita lucu dibacakan. Pemain yang jadi <strong>arwah</strong> membacakan
+              <strong>Pagi:</strong> cerita dibacakan. Pemain yang jadi <strong>arwah</strong> membacakan
               cerita berikutnya dari HP-nya sendiri.
             </li>
             <li>

@@ -1,9 +1,15 @@
 import type { Bi } from '../change-course/types'
 import type { TargetLang } from '../island-hopping/types'
-import type { Content, RoleId, Winner } from './types'
+import { MYSTERY } from './bankMystery'
+import type { Content, Mood, RoleId, Winner } from './types'
 
 /** Cerita siap pakai, dimainkan saat AI belum/tidak tersedia. Tiap baris: [English, Indonesia]. */
-type Pair = [en: string, id: string]
+export type Pair = [en: string, id: string]
+
+export interface StoryBank extends Record<'opening' | 'nights' | 'deaths' | 'calm' | 'votes' | 'noVote', Pair[]> {
+  endings: Record<Winner, Pair>
+  lines: Record<RoleId, Pair[]>
+}
 
 const OPENING: Pair[] = [
   [
@@ -185,6 +191,19 @@ const LINES: Record<RoleId, Pair[]> = {
   ],
 }
 
+const FUNNY: StoryBank = {
+  opening: OPENING,
+  nights: NIGHTS,
+  deaths: DEATHS,
+  calm: CALM,
+  votes: VOTES,
+  noVote: NO_VOTE,
+  endings: ENDINGS,
+  lines: LINES,
+}
+
+const BANKS: Record<Mood, StoryBank> = { funny: FUNNY, mystery: MYSTERY }
+
 export function bi(pair: Pair, target: TargetLang): Bi {
   return target === 'en' ? { text: pair[0], translation: pair[1] } : { text: pair[1], translation: pair[0] }
 }
@@ -198,24 +217,25 @@ function shuffle<T>(list: T[]): T[] {
   return out
 }
 
-export function bankContent(target: TargetLang): Content {
+export function bankContent(target: TargetLang, mood: Mood): Content {
+  const bank = BANKS[mood]
   const list = (pairs: Pair[]) => shuffle(pairs).map((p) => bi(p, target))
   const map = <K extends string, V, R>(o: Record<K, V>, f: (v: V) => R) =>
     Object.fromEntries(Object.entries(o).map(([k, v]) => [k, f(v as V)])) as Record<K, R>
   return {
-    opening: list(OPENING),
-    nights: list(NIGHTS),
-    deaths: list(DEATHS),
-    calm: list(CALM),
-    votes: list(VOTES),
-    noVote: list(NO_VOTE),
-    endings: map(ENDINGS, (p) => bi(p, target)),
-    lines: map(LINES, (ps) => ps.map((p) => bi(p, target))),
+    opening: list(bank.opening),
+    nights: list(bank.nights),
+    deaths: list(bank.deaths),
+    calm: list(bank.calm),
+    votes: list(bank.votes),
+    noVote: list(bank.noVote),
+    endings: map(bank.endings, (p) => bi(p, target)),
+    lines: map(bank.lines, (ps) => ps.map((p) => bi(p, target))),
   }
 }
 
 /** Kalimat yang dibacakan host untuk memanggil tiap role di malam hari, sesuai urutan. */
-export const NIGHT_CALLS: { role: RoleId; say: Pair }[] = [
+export const NIGHT_CALLS: { role: RoleId; say: Pair; mystery?: Pair }[] = [
   {
     role: 'guardian',
     say: [
@@ -228,6 +248,10 @@ export const NIGHT_CALLS: { role: RoleId; say: Pair }[] = [
     say: [
       'Werewolves, open your eyes. Dinner time! Choose one person together. Now close your eyes.',
       'Werewolf, buka mata kalian. Waktunya makan malam! Pilih satu orang bersama-sama. Sekarang tutup mata kalian.',
+    ],
+    mystery: [
+      'Werewolves, open your eyes. Do not make a sound. Choose one person together. Now close your eyes.',
+      'Werewolf, buka mata kalian. Jangan bersuara. Pilih satu orang bersama-sama. Sekarang tutup mata kalian.',
     ],
   },
   {

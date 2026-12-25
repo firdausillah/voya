@@ -11,9 +11,10 @@ import { bankContent } from './bank'
 import { loadConfig, saveConfig } from './config'
 import { ErrorNotice, RoleSummary } from './parts'
 import { FULL_FROM, MAX_PLAYERS, MIN_PLAYERS, suggestRoles } from './roles'
-import type { HostView, RoleSet, WolfConfig } from './types'
+import type { HostView, Mood, RoleSet, WolfConfig } from './types'
 
 const SETS: RoleSet[] = ['basic', 'full']
+const MOODS: Mood[] = ['funny', 'mystery']
 
 /** Halaman depan Werewolf: gabung dengan kode, atau jadi host. */
 export default function Werewolf() {
@@ -130,7 +131,7 @@ function HostSetup() {
       const res = await callServer<{ key: string; view: HostView }>({
         action: 'create',
         config: { target: config.target, level: config.level, max: config.players, reveal: config.reveal },
-        content: bankContent(config.target),
+        content: bankContent(config.target, config.mood),
       })
       hostSession.set({ code: res.view.code, hostKey: res.key, theme: theme.trim(), wantsAi: aiReady })
       navigate('/game/werewolf/host')
@@ -171,6 +172,17 @@ function HostSetup() {
         </div>
         <p className="muted small">{ts.preview(config.players)}</p>
         <RoleSummary roles={suggestRoles(config.players, config.set)} />
+      </section>
+      <section className="card">
+        <h2><Icon name="scroll" /> {ts.mood}</h2>
+        <div className="choice-grid choice-grid-2">
+          {MOODS.map((id) => (
+            <button key={id} className={`choice ${config.mood === id ? 'active' : ''}`} onClick={() => set({ mood: id })}>
+              <strong>{ts.moods[id].label}</strong>
+              <small>{ts.moods[id].desc}</small>
+            </button>
+          ))}
+        </div>
       </section>
       <TargetCard value={config.target} onChange={(target) => set({ target })} />
       <LevelCard value={config.level} onChange={(level) => set({ level })} />

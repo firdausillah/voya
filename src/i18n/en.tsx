@@ -593,7 +593,7 @@ const en: Dict = {
           <p className="muted">Every player uses their own phone. The host guides the game and does not play.</p>
           <ol>
             <li>
-              The host chooses <strong>Create a room</strong>, sets up the game, then shares the{' '}
+              The host chooses <strong>Create a room</strong>, sets up the game and the story mood (Funny or Mystery), then shares the{' '}
               <strong>4-digit code</strong>.
             </li>
             <li>Players open VOYA on their phones and enter the code and a name. The host can add players without a phone.</li>
@@ -609,7 +609,7 @@ const en: Dict = {
               then the host marks who becomes a ghost.
             </li>
             <li>
-              <strong>Morning:</strong> a funny story is read aloud. Players who become <strong>ghosts</strong> read the next stories from their own phones.
+              <strong>Morning:</strong> a story is read aloud. Players who become <strong>ghosts</strong> read the next stories from their own phones.
             </li>
             <li>
               <strong>Day:</strong> everyone discusses, then votes by raising hands. The host marks who leaves.
