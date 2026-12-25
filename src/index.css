@@ -850,6 +850,10 @@ input:focus {
   background: var(--sun);
 }
 
+.theme-ideas {
+  margin-bottom: 0.9rem;
+}
+
 .theme-input {
   display: flex;
   gap: 0.7rem;
@@ -1655,6 +1659,10 @@ input:focus {
 .chip:disabled {
   opacity: 0.35;
   cursor: not-allowed;
+}
+
+.theme-ideas .chip:disabled {
+  opacity: 0.55;
 }
 
 .plan-summary {

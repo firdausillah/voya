@@ -16,6 +16,18 @@ import type { HostView, Mood, RoleSet, WolfConfig } from './types'
 const SETS: RoleSet[] = ['basic', 'full']
 const MOODS: Mood[] = ['funny', 'mystery']
 
+/** Banyaknya saran tema yang tampil sekaligus. */
+const IDEAS_SHOWN = 5
+
+const shuffled = (n: number) => {
+  const order = [...Array(n).keys()]
+  for (let i = n - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[order[i], order[j]] = [order[j], order[i]]
+  }
+  return order
+}
+
 /** Halaman depan Werewolf: gabung dengan kode, atau jadi host. */
 export default function Werewolf() {
   const tw = useT().werewolf
@@ -200,16 +212,17 @@ function HostSetup() {
       <section className="card">
         <h2><Icon name="sparkle" /> {ts.theme}</h2>
         <p className="muted small">{aiReady ? ts.themeDesc : ts.needAi}</p>
-        {aiReady && (
-          <input
-            type="text"
-            value={theme}
-            maxLength={120}
-            placeholder={ts.placeholder}
-            aria-label={ts.theme}
-            onChange={(e) => setTheme(e.target.value)}
-          />
-        )}
+        <ThemeIdeas key={config.mood} ideas={ts.themes[config.mood]} value={theme} disabled={!aiReady} onPick={setTheme} />
+        <input
+          className="dock-topic"
+          type="text"
+          disabled={!aiReady}
+          value={aiReady ? theme : ''}
+          maxLength={120}
+          placeholder={ts.placeholder}
+          aria-label={ts.theme}
+          onChange={(e) => setTheme(e.target.value)}
+        />
       </section>
       <ErrorNotice code={error} />
       <div className="step-actions">
@@ -218,5 +231,37 @@ function HostSetup() {
         </button>
       </div>
     </>
+  )
+}
+
+/** Saran tema siap klik; dadu menggilir semua tema dulu sebelum ada yang terulang. */
+function ThemeIdeas(props: { ideas: string[]; value: string; disabled: boolean; onPick: (theme: string) => void }) {
+  const { ideas, value, disabled, onPick } = props
+  const ts = useT().werewolf.setup
+  const [order] = useState(() => shuffled(ideas.length))
+  const [start, setStart] = useState(0)
+  const shown = Array.from({ length: IDEAS_SHOWN }, (_, i) => ideas[order[(start + i) % order.length]])
+
+  return (
+    <div className="chips theme-ideas">
+      {shown.map((idea) => (
+        <button
+          key={idea}
+          className={`chip ${!disabled && value === idea ? 'active' : ''}`}
+          aria-pressed={!disabled && value === idea}
+          disabled={disabled}
+          onClick={() => onPick(idea)}
+        >
+          {idea}
+        </button>
+      ))}
+      <button
+        className="btn btn-ghost btn-sm"
+        disabled={disabled}
+        onClick={() => setStart((start + IDEAS_SHOWN) % order.length)}
+      >
+        <Icon name="dice" /> {ts.moreThemes}
+      </button>
+    </div>
   )
 }
