@@ -519,7 +519,7 @@ const en: Dict = {
               answering.
             </li>
             <li>
-              Running out of things to say? Use <strong>Ask more</strong>. Question not a good fit? Click{' '}
+              Stuck? Use the suggestions under the question, including <strong>Useful words</strong>. Question not a good fit? Click{' '}
               <strong>Skip</strong>.
             </li>
             <li>When the bell rings, everyone changes partners, then click Next round.</li>

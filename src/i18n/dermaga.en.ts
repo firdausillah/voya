@@ -48,8 +48,11 @@ const dermagaEn: typeof dermagaId = {
 
   round: {
     progress: (n: number, total: number) => `Round ${n} of ${total}`,
-    followUps: 'Ask more',
-    starter: 'Try answering with',
+    helpTitle: 'Need some help?',
+    helpDesc: "Use these suggestions whenever you need them. You don't have to use all of them.",
+    followUps: 'Questions to ask',
+    starter: 'Start your answer',
+    words: 'Useful words',
     begin: 'Start chatting',
     pause: 'Pause',
     resume: 'Resume',

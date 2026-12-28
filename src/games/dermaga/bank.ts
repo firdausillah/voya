@@ -1,5 +1,6 @@
 import type { Level, TargetLang } from '../island-hopping/types'
 import type { Bi, Question, QuestionKind } from './types'
+import { WORDS } from './bankWords.ts'
 
 /**
  * Bank pertanyaan siap pakai, dipakai tanpa AI. Semua aman untuk kelas:
@@ -82,6 +83,11 @@ function bi([en, id]: Pair, target: TargetLang): Bi {
   return target === 'en' ? { text: en, translation: id } : { text: id, translation: en }
 }
 
+function wordsFor(question: string, target: TargetLang): Bi[] {
+  const list = WORDS[question]?.split(' | ') ?? []
+  return list.map((w) => bi(w.split(' = ') as Pair, target))
+}
+
 /** Semua pertanyaan untuk satu bahasa dan level. Penandanya sama untuk kedua bahasa. */
 export function bankQuestions(target: TargetLang, level: Level): Question[] {
   return ROWS.filter((r) => r[0] === level).map(([, kind, q, f1, f2, starter]) => ({
@@ -90,6 +96,7 @@ export function bankQuestions(target: TargetLang, level: Level): Question[] {
     text: bi(q, target),
     followUps: [bi(f1, target), bi(f2, target)],
     starter: bi(starter, target),
+    words: wordsFor(q[0], target),
   }))
 }
 

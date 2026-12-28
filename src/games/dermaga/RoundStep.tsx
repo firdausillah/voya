@@ -52,7 +52,7 @@ export default function RoundStep(props: {
   }
 
   return (
-    <div className="play dock">
+    <div className="play dock dock-round">
       <div className="play-top">
         <span className="play-progress">{tr.progress(round, config.rounds)}</span>
         <div className={`dock-timer ${done ? 'done' : running ? 'running' : ''}`}>
@@ -76,6 +76,9 @@ export default function RoundStep(props: {
         <h1><BiText value={q.text} show={show} /></h1>
       </section>
 
+      <div className="dock-help-intro">
+        <strong><Icon name="info" /> {tr.helpTitle}</strong> <span>{tr.helpDesc}</span>
+      </div>
       <div className="dock-help">
         {q.followUps.length > 0 && (
           <section className="card">
@@ -89,6 +92,14 @@ export default function RoundStep(props: {
           <section className="card">
             <h2><Icon name="bulb" /> {tr.starter}</h2>
             <p className="dock-starter"><BiText value={q.starter} show={show} /></p>
+          </section>
+        )}
+        {q.words.length > 0 && (
+          <section className="card dock-words">
+            <h2><Icon name="book" /> {tr.words}</h2>
+            <ul>
+              {q.words.map((w) => <li key={w.text}><b>{w.text}</b> <span>{w.translation}</span></li>)}
+            </ul>
           </section>
         )}
       </div>

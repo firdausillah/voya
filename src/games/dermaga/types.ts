@@ -17,6 +17,8 @@ export interface Question {
   followUps: Bi[]
   /** Pembuka jawaban. */
   starter: Bi
+  /** Kata bantu untuk bertanya dan menjawab; artinya selalu ditampilkan. */
+  words: Bi[]
 }
 
 export interface DockConfig {

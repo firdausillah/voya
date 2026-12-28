@@ -46,8 +46,11 @@ const dermagaId = {
 
   round: {
     progress: (n: number, total: number) => `Ronde ${n} dari ${total}`,
-    followUps: 'Tanya lagi',
-    starter: 'Coba jawab dengan',
+    helpTitle: 'Butuh bantuan?',
+    helpDesc: 'Pakai saran ini kapan pun kamu perlu. Tidak harus dipakai semua.',
+    followUps: 'Pertanyaan untuk pasangan',
+    starter: 'Awali jawabanmu',
+    words: 'Kata bantu',
     begin: 'Mulai ngobrol',
     pause: 'Jeda',
     resume: 'Lanjut',

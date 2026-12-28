@@ -3019,6 +3019,53 @@ body.in-game .footer {
   margin: 0;
 }
 
+.dock-help-intro {
+  margin: 0 0 0.7rem;
+  text-align: center;
+  font-size: 1.1rem;
+}
+
+.dock-round .dock-question {
+  padding: clamp(1rem, 2.2vw, 1.6rem);
+  margin-bottom: 0.8rem;
+}
+
+.dock-round .dock-question h1 {
+  font-size: clamp(1.7rem, 3.6vw, 2.9rem);
+}
+
+.dock-round .dock-help .card {
+  padding: 0.9rem 1.1rem;
+}
+
+/* Proyektor: tiga bantuan sejajar supaya kata bantu terlihat tanpa menggulir. */
+@media (min-width: 1000px) {
+  .dock-round .dock-help {
+    grid-template-columns: 1fr 0.8fr 1.4fr;
+  }
+}
+
+.dock-words ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dock-words li {
+  padding: 0.3rem 0.8rem;
+  border-radius: 14px;
+  background: var(--turquoise-soft);
+  font-size: 1.15rem;
+}
+
+.dock-words span {
+  color: var(--ink-soft);
+  font-size: 0.85em;
+}
+
 .dock-starter {
   margin: 0;
   font-size: 1.2rem;

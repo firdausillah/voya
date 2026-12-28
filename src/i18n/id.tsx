@@ -521,7 +521,7 @@ const id = {
               Bacakan pertanyaannya, lalu klik <strong>Mulai ngobrol</strong>. Pasangan bergantian bertanya dan menjawab.
             </li>
             <li>
-              Obrolan cepat habis? Pakai <strong>Tanya lagi</strong>. Pertanyaannya kurang cocok? Klik{' '}
+              Obrolan macet? Pakai saran di bawah pertanyaan, termasuk <strong>Kata bantu</strong>. Pertanyaannya kurang cocok? Klik{' '}
               <strong>Lewati</strong>.
             </li>
             <li>Saat bel berbunyi, semua ganti pasangan, lalu klik Ronde berikutnya.</li>

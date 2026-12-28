@@ -10,6 +10,9 @@ export const EXTRA_QUESTIONS = 3
 /** Berapa pertanyaan lama yang dikirim ke AI supaya tidak diulang. */
 const AVOID_LIMIT = 40
 
+/** Lebih dari ini, layar penuh dan peserta sibuk membaca. */
+const MAX_WORDS = 6
+
 const BI = {
   type: 'OBJECT',
   properties: { text: { type: 'STRING' }, translation: { type: 'STRING' } },
@@ -28,8 +31,9 @@ const SCHEMA = {
           question: BI,
           followUps: { type: 'ARRAY', items: BI },
           starter: BI,
+          words: { type: 'ARRAY', items: BI },
         },
-        required: ['kind', 'question', 'followUps', 'starter'],
+        required: ['kind', 'question', 'followUps', 'starter', 'words'],
       },
     },
   },
@@ -41,6 +45,7 @@ interface RawQuestion {
   question?: Partial<Bi>
   followUps?: Partial<Bi>[]
   starter?: Partial<Bi>
+  words?: Partial<Bi>[]
 }
 
 function cleanBi(raw?: Partial<Bi>): Bi {
@@ -62,6 +67,8 @@ export function cleanQuestions(raw: RawQuestion[]): Question[] {
       text,
       followUps: (r.followUps ?? []).map(cleanBi).filter((b) => b.text).slice(0, 2),
       starter: cleanBi(r.starter),
+      // Tanpa arti, kata baru tidak menolong siapa pun.
+      words: (r.words ?? []).map(cleanBi).filter((b) => b.text && b.translation).slice(0, MAX_WORDS),
     })
   }
   return out
@@ -97,7 +104,8 @@ For each question give (every "text" is in ${lang} at the learner level, every "
 - kind: one of ${KINDS.join(', ')}
 - question: the conversation question, max 20 words
 - followUps: exactly 2 short follow-up questions the listener can ask to keep the chat going
-- starter: a short sentence starter for answering, ending with "…"`
+- starter: a short sentence starter for answering, ending with "…"
+- words: exactly ${MAX_WORDS} useful words or short phrases (1-3 words each) about this question. Mix words for answering and words for asking the partner more. Fit the learner level, include some that may be new, and do not repeat words from the question, the follow-ups or the starter. The "translation" is the short meaning that fits this topic.`
 
   const result = await generateJson<{ questions: RawQuestion[] }>(prompt, SCHEMA, { temperature: 1.1, timeoutMs: 40_000 })
   const questions = cleanQuestions(result.questions ?? [])
