@@ -3066,6 +3066,82 @@ body.in-game .footer {
   font-size: 0.85em;
 }
 
+/* Truth or Dare: dua pilihan besar, lalu kartu dengan pembuka dan kata bantu. */
+.td-pick {
+  text-align: center;
+}
+
+.td-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  margin: 1.2rem 0 1.6rem;
+}
+
+.td-choice {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.4rem;
+  min-height: clamp(180px, 30vh, 340px);
+  padding: 1.4rem;
+  border: 0;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  color: #fff;
+  font: inherit;
+  font-size: 1.15rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.td-choice:hover {
+  transform: translateY(-4px);
+}
+
+.td-choice b {
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  line-height: 1.1;
+}
+
+.td-choice svg {
+  width: 2.6rem;
+  height: 2.6rem;
+}
+
+.td-choice.truth {
+  background: var(--ocean);
+}
+
+/* Lebih tua dari --coral supaya teks putihnya tetap terbaca. */
+.td-choice.dare {
+  background: #c2410c;
+}
+
+.td-card .dock-question {
+  padding: clamp(1rem, 2.6vw, 2rem);
+  margin-bottom: 0.8rem;
+}
+
+.td-card .dock-question .btn {
+  margin-top: 1rem;
+}
+
+.td-card .dock-help .card {
+  padding: 0.9rem 1.1rem;
+}
+
+.td-card.truth .dock-kind {
+  background: var(--ocean-soft);
+  color: var(--ocean-dark);
+}
+
+.td-card.dare .dock-kind {
+  background: var(--coral-soft);
+  color: #9a3412;
+}
+
 .dock-starter {
   margin: 0;
   font-size: 1.2rem;

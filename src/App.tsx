@@ -15,6 +15,7 @@ const IslandHopping = lazy(() => import('./games/island-hopping/IslandHopping'))
 const ChangeCourse = lazy(() => import('./games/change-course/ChangeCourse'))
 const Dermaga = lazy(() => import('./games/dermaga/Dermaga'))
 const HotSeat = lazy(() => import('./games/hot-seat/HotSeat'))
+const TruthDare = lazy(() => import('./games/truth-dare/TruthDare'))
 const Stowaway = lazy(() => import('./games/stowaway/Stowaway'))
 const StowawayHost = lazy(() => import('./games/stowaway/Host'))
 const StowawayPlayer = lazy(() => import('./games/stowaway/Player'))
@@ -67,6 +68,7 @@ export default function App() {
             <Route path="/game/change-course" element={<ChangeCourse />} />
             <Route path="/game/dermaga" element={<Dermaga />} />
             <Route path="/game/hot-seat" element={<HotSeat />} />
+            <Route path="/game/truth-or-dare" element={<TruthDare />} />
             <Route path="/game/penumpang-gelap" element={<Stowaway />} />
             <Route path="/game/penumpang-gelap/host" element={<StowawayHost />} />
             <Route path="/game/penumpang-gelap/main" element={<StowawayPlayer />} />

@@ -5,6 +5,7 @@ import { RoleList } from '../games/werewolf/parts'
 import werewolf from './werewolf.id'
 import dermaga from './dermaga.id'
 import hotSeat from './hotseat.id'
+import truthDare from './truthdare.id'
 import stowaway from './stowaway.id'
 
 /** Kamus Bahasa Indonesia: sumber kunci untuk semua bahasa tampilan. */
@@ -50,6 +51,7 @@ const id = {
       describeIt: 'Jelaskan sebuah benda tanpa menyebut namanya.',
       wouldYouRather: 'Pilih satu dari dua pilihan, lalu ceritakan alasanmu.',
       hotSeat: 'Satu pemain jadi pakar dadakan di acara talk show. Pembawa acara dan penonton bergantian bertanya.',
+      truthDare: 'Pilih jujur atau tantangan, lalu bicara di depan kelas. Bisa juga untuk yang kalah di game lain.',
       stowaway: 'Semua awak punya kata rahasia yang sama, kecuali penyusupnya. Beri petunjuk, diskusi, lalu voting lewat HP.',
     },
   },
@@ -336,6 +338,7 @@ const id = {
   dermaga,
 
   hotSeat,
+  truthDare,
   stowaway,
 
   guide: {
@@ -559,6 +562,28 @@ const id = {
           <p className="tip">
             <Icon name="bulb" /> Seperti Dermaga, kartu yang sudah keluar tidak dimunculkan lagi. Klik{' '}
             <strong>Reset ingatan</strong> di pengaturan Hot Seat untuk memakainya lagi.
+          </p>
+        </section>
+
+        <section className="card guide">
+          <h2>
+            <Icon name="bolt" /> Cara main Truth or Dare
+          </h2>
+          <p className="muted">Satu orang, satu kartu, satu menit bicara. Siapa yang maju ditentukan moderator.</p>
+          <ol>
+            <li>Atur bahasa, level, dan waktu bicara. Ketik topik sendiri kalau mau.</li>
+            <li>
+              Yang maju memilih <strong>Truth</strong> (bercerita jujur) atau <strong>Dare</strong> (tantangan bicara,
+              misalnya menjual pulpen atau jadi komentator).
+            </li>
+            <li>
+              Beri waktu sebentar untuk membaca pembuka kalimat dan kata bantu, lalu klik <strong>Mulai</strong>.
+            </li>
+            <li>Saat bel berbunyi, beri tepuk tangan, lalu klik Giliran berikutnya.</li>
+          </ol>
+          <p className="tip">
+            <Icon name="bulb" /> Untuk yang kalah di game lain, buka Truth or Dare di HP atau laptop kedua supaya
+            permainan utama tidak tertutup. Kalau mau merekam, minta izin orangnya dulu.
           </p>
         </section>
 

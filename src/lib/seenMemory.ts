@@ -1,5 +1,5 @@
 /**
- * Ingatan "sudah pernah keluar" untuk game yang memakai bank konten (Dermaga, Hot Seat).
+ * Ingatan "sudah pernah keluar" untuk game yang memakai bank konten (Dermaga, Hot Seat, Truth or Dare).
  * Disimpan di browser moderator, isinya hanya penanda konten, tanpa data pemain.
  */
 export interface SeenMemory {

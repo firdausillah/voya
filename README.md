@@ -1,6 +1,6 @@
 # VOYA
 
-VOYA: web app berisi permainan untuk kelas speaking. Tampilan tersedia dalam Bahasa Indonesia dan English, dan setiap game bisa melatih bahasa Inggris (untuk penutur Indonesia) atau bahasa Indonesia (BIPA, untuk penutur Inggris). Game yang sudah bisa dimainkan: **Island Hopping**, **Ganti Haluan** (Change Course), **Dermaga**, **Hot Seat**, **Werewolf**, dan **Penumpang Gelap** (dua terakhir: tiap pemain memakai HP sendiri).
+VOYA: web app berisi permainan untuk kelas speaking. Tampilan tersedia dalam Bahasa Indonesia dan English, dan setiap game bisa melatih bahasa Inggris (untuk penutur Indonesia) atau bahasa Indonesia (BIPA, untuk penutur Inggris). Game yang sudah bisa dimainkan: **Island Hopping**, **Ganti Haluan** (Change Course), **Dermaga**, **Hot Seat**, **Truth or Dare**, **Werewolf**, dan **Penumpang Gelap** (dua terakhir: tiap pemain memakai HP sendiri).
 
 ## Menjalankan di komputer
 
@@ -50,6 +50,7 @@ src/
   games/
     island-hopping/  game Island Hopping (setup → tema → main → rekap)
     change-course/   game Ganti Haluan (setup → situasi → main dengan bel)
+    truth-dare/      game Truth or Dare (setup → pilih → kartu dengan timer), bank 150 kartu
     stowaway/        game Penumpang Gelap: layar moderator (`Host`), HP pemain (`Player`), bank kata
     werewolf/        game Werewolf: layar host, HP pemain (`Player`), layar kelas (`Display`)
   i18n/           kamus bahasa tampilan: id.tsx (sumber) dan en.tsx (wajib lengkap, dicek TypeScript)

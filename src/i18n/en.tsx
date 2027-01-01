@@ -5,6 +5,7 @@ import { RoleList } from '../games/werewolf/parts'
 import werewolf from './werewolf.en'
 import dermaga from './dermaga.en'
 import hotSeat from './hotseat.en'
+import truthDare from './truthdare.en'
 import stowaway from './stowaway.en'
 import type { Dict } from '.'
 
@@ -51,6 +52,7 @@ const en: Dict = {
       describeIt: 'Describe an object without saying its name.',
       wouldYouRather: 'Pick one of two options, then explain your reason.',
       hotSeat: 'One player becomes a surprise expert on a talk show. The host and the audience take turns asking questions.',
+      truthDare: 'Choose truth or dare, then speak in front of the class. Also great for the loser of another game.',
       stowaway: 'The whole crew shares a secret word, except the stowaway. Give clues, discuss, then vote on your phones.',
     },
   },
@@ -336,6 +338,7 @@ const en: Dict = {
   dermaga,
 
   hotSeat,
+  truthDare,
   stowaway,
 
   guide: {
@@ -557,6 +560,28 @@ const en: Dict = {
           <p className="tip">
             <Icon name="bulb" /> Like Dermaga, cards that already appeared are left out. Click{' '}
             <strong>Reset memory</strong> in the Hot Seat settings to use them again.
+          </p>
+        </section>
+
+        <section className="card guide">
+          <h2>
+            <Icon name="bolt" /> How to play Truth or Dare
+          </h2>
+          <p className="muted">One person, one card, one minute of speaking. The moderator chooses who comes forward.</p>
+          <ol>
+            <li>Choose the language, level, and speaking time. Type your own topic if you like.</li>
+            <li>
+              The player picks <strong>Truth</strong> (an honest story) or <strong>Dare</strong> (a speaking challenge,
+              such as selling a pen or being a commentator).
+            </li>
+            <li>
+              Give them a moment to read the sentence starters and useful words, then click <strong>Start</strong>.
+            </li>
+            <li>When the bell rings, give them a hand, then click Next turn.</li>
+          </ol>
+          <p className="tip">
+            <Icon name="bulb" /> For the loser of another game, open Truth or Dare on a second phone or laptop so the
+            main game stays open. If you want to film, ask the speaker first.
           </p>
         </section>
 
